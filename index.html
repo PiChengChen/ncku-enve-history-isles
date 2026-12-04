@@ -3057,29 +3057,71 @@ function buildWalkers(){
       const eyes=(y,z,dx,r,c=COL.ink)=>{ add('sphere',c,null,Lm(-dx,y,z,r,r,r)); add('sphere',c,null,Lm(dx,y,z,r,r,r)); };
       add('disc','#000000','shadow');
       if(kind==='squirrel'){
-        const fur=['#a8673f','#94592f','#b67748'][Math.floor(rng()*3)];
-        w.leg={x:.032,y:.05,len:.05,w:.03,d:.036,z:-.03}; w.arm={x:.03,y:.08,len:.045,w:.02,d:.02,z:.05};
-        w.shadow=.15; w.badgeY=.42; w.bubbleY=.56;
-        add('box',fur,'legL'); add('box',fur,'legR'); add('box',fur,'armL'); add('box',fur,'armR');
-        add('sphere',fur,null,Lm(0,.09,0,.12,.11,.15));
-        add('sphere','#f3dcc0',null,Lm(0,.085,.035,.08,.08,.08));
-        add('sphere',fur,null,Lm(0,.16,.07,.1,.09,.1));
-        add('cone',fur,null,Lm(-.026,.22,.065,.026,.045,.026)); add('cone',fur,null,Lm(.026,.22,.065,.026,.045,.026));
-        eyes(.172,.112,.026,.017); add('sphere',COL.ink,null,Lm(0,.155,.12,.014,.012,.012));
-        add('capsule',fur,null,Lm(0,.16,-.095,.07,.075,.07,-.35));
-        add('sphere',fur,null,Lm(0,.27,-.075,.1,.1,.1));
+        /* 赤腹松鼠：灰褐色背毛、栗紅色腹部、淺色眼圈、往上捲的蓬鬆尾巴 */
+        const v=Math.floor(rng()*3);
+        const fur=['#7d6a52','#74624c','#86735a'][v], furD=['#5f4f3c','#574837','#66563f'][v], furL='#a8977c';
+        const belly=['#b4532c','#a94a28','#bd5b31'][v];
+        w.leg={x:.036,y:.05,len:.05,w:.026,d:.05,z:-.045}; w.arm={x:.028,y:.12,len:.05,w:.018,d:.02,z:.075};
+        w.shadow=.15; w.badgeY=.46; w.bubbleY=.6;
+        add('box',furD,'legL'); add('box',furD,'legR'); add('box',fur,'armL'); add('box',fur,'armR');
+        // 身體：微微前傾的梨形，後腿大腿鼓起
+        add('sphere',fur,null,Lm(0,.115,0,.12,.15,.19,-.45));
+        add('sphere',belly,null,Lm(0,.105,.05,.085,.12,.1,-.45));
+        add('sphere',furD,null,Lm(-.048,.075,-.045,.06,.09,.11)); add('sphere',furD,null,Lm(.048,.075,-.045,.06,.09,.11));
+        add('sphere',fur,null,Lm(0,.17,-.02,.1,.06,.13,-.3));
+        // 頭：圓頭、短吻、黑鼻、淺色眼圈、圓耳
+        add('sphere',fur,null,Lm(0,.205,.085,.105,.1,.115));
+        add('sphere',furL,null,Lm(0,.19,.135,.06,.05,.06));
+        add('sphere','#2a211b',null,Lm(0,.197,.165,.018,.014,.012));
+        for(const sx of [-1,1]){
+          add('sphere','#e2d3b8',null,Lm(sx*.036,.215,.118,.034,.034,.02));
+          add('sphere','#1d1714',null,Lm(sx*.038,.216,.126,.022,.024,.014));
+          add('sphere','#ffffff',null,Lm(sx*.033,.222,.133,.007,.007,.005));
+          add('sphere',fur,null,Lm(sx*.034,.262,.07,.03,.045,.018,0,0,sx*-.25));
+          add('sphere','#c99a82',null,Lm(sx*.034,.262,.077,.016,.028,.008,0,0,sx*-.25));
+          add('sphere',belly,null,Lm(sx*.045,.185,.115,.03,.028,.03));
+        }
+        // 尾巴：從臀部往上捲到頭後方，外圈加一層淺色長毛
+        for(let i=0;i<=11;i++){
+          const t=i/11, r=.06+.045*Math.sin(Math.PI*Math.min(1,t*1.15));
+          const y=.085+.29*t, z=-.11-.085*Math.sin(Math.PI*t*.95)+(t>.72?(t-.72)*.32:0);
+          add('sphere',t>.86?furL:(i%3===0?furD:fur),null,Lm(0,y,z,r*.82,r*1.05,r));
+        }
+        add('sphere',furL,null,Lm(0,.31,-.205,.05,.12,.03,-.2));
       } else if(kind==='heron'){
-        w.leg={x:.024,y:.13,len:.13,w:.014,d:.014,z:0}; w.arm=null;
-        w.shadow=.16; w.badgeY=.52; w.bubbleY=.68;
-        add('box','#c9a35c','legL'); add('box','#c9a35c','legR');
-        add('sphere','#8a6a4a',null,Lm(0,.19,0,.13,.12,.2,.3));
-        add('sphere','#6f5238',null,Lm(-.055,.2,-.01,.04,.08,.16,.3)); add('sphere','#6f5238',null,Lm(.055,.2,-.01,.04,.08,.16,.3));
-        add('cone','#6f5238',null,Lm(0,.17,-.115,.06,.08,.035,-1.9));
-        add('cyl','#a07850',null,Lm(0,.27,.075,.042,.12,.042,.35));
-        add('sphere','#7b5a3d',null,Lm(0,.335,.105,.07,.065,.07));
-        add('dome',COL.ink,null,Lm(0,.348,.098,.065,.05,.065));
-        add('cone','#b8a36a',null,Lm(0,.33,.16,.02,.075,.02,Math.PI/2));
-        eyes(.342,.13,.026,.014,'#f2c14e');
+        /* 黑冠麻鷺：栗褐色身體帶細黑紋、黑色頭頂與短冠羽、藍灰色眼先、黃眼、短粗深色嘴、白喉中間一條黑線 */
+        w.leg={x:.026,y:.135,len:.135,w:.017,d:.017,z:.005}; w.arm=null;
+        w.shadow=.17; w.badgeY=.56; w.bubbleY=.72;
+        const ru='#9a5a2f', ruD='#76431f', ruL='#b06c38', blk='#211b17';
+        add('box','#6f7c62','legL'); add('box','#6f7c62','legR');
+        // 身體與背部
+        add('sphere',ru,null,Lm(0,.205,-.005,.13,.13,.23,.3));
+        add('sphere',ruD,null,Lm(0,.24,-.03,.11,.07,.2,.3));
+        add('sphere','#c69a6c',null,Lm(0,.18,.06,.1,.1,.1,.3));
+        // 翅膀：栗色帶細黑橫紋，初級飛羽末端黑底白點
+        for(const sx of [-1,1]){
+          add('sphere',ruD,null,Lm(sx*.058,.222,-.04,.04,.09,.2,.32));
+          for(let q=0;q<3;q++) add('box','#5a3218',null,Lm(sx*.077,.232-q*.012,.02-q*.04,.004,.005,.03,.32));
+          add('sphere',blk,null,Lm(sx*.045,.19,-.15,.03,.045,.07,.45));
+          add('sphere','#f1ece2',null,Lm(sx*.06,.186,-.16,.009,.009,.009));
+        }
+        add('cone',blk,null,Lm(0,.17,-.14,.07,.09,.035,-1.95));
+        // 粗頸：栗色，前面白喉與黑色中線
+        add('sphere',ruL,null,Lm(0,.29,.075,.085,.15,.085,.38));
+        add('sphere','#f0e7d8',null,Lm(0,.285,.108,.045,.12,.035,.38));
+        add('box',blk,null,Lm(0,.285,.126,.008,.1,.008,.38));
+        // 頭：黑頂、往後的短冠羽、藍灰眼先、黃眼、短粗黑嘴
+        add('sphere',ru,null,Lm(0,.37,.115,.085,.08,.095));
+        add('dome',blk,null,Lm(0,.382,.11,.088,.06,.098));
+        add('cone',blk,null,Lm(0,.39,.045,.045,.07,.03,-2.1));
+        add('cone',blk,null,Lm(0,.37,.04,.035,.06,.025,-2.4));
+        for(const sx of [-1,1]){
+          add('sphere','#6f9fb6',null,Lm(sx*.028,.368,.152,.026,.02,.03));
+          add('sphere','#f2c14e',null,Lm(sx*.038,.375,.14,.022,.022,.012));
+          add('sphere',blk,null,Lm(sx*.042,.375,.143,.011,.011,.008));
+        }
+        add('cone','#2e2e33',null,Lm(0,.36,.2,.032,.075,.026,Math.PI/2+.18));
+        add('cone','#8a8a6a',null,Lm(0,.352,.195,.022,.06,.014,Math.PI/2+.28));
       } else {
         const skin=SKIN[Math.floor(rng()*SKIN.length)], hair=f.hair||role.hair||HAIR[Math.floor(rng()*HAIR.length)];
         const shirt=f.shirt||(role.shirts?role.shirts[Math.floor(rng()*role.shirts.length)]:role.shirt);
