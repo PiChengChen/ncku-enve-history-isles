@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="成大環工系 15 位專任師長的黏土風 3D 頭像。">
+<title>環工系師長頭像試作</title>
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* layout: a turntable stage for one head on top, then a 5-column studio shelf of all 15 heads */
+:root{
+  --bg:#f3ece3; --panel:#fffaf4; --ink:#211d1d; --muted:#6e625b; --line:rgba(74,42,20,.13);
+  --coral:#db6a41; --cream:#fff8f4; --stage:#efe2d4; --stage2:#fbf5ee;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --num:Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#1d1a19; --panel:#272321; --ink:#f3ece6; --muted:#b5a89f; --line:rgba(255,240,225,.12); --cream:#2f2a27; --stage:#2c2725; --stage2:#36302d; color-scheme:dark } }
+:root[data-theme="dark"]{ --bg:#1d1a19; --panel:#272321; --ink:#f3ece6; --muted:#b5a89f; --line:rgba(255,240,225,.12); --cream:#2f2a27; --stage:#2c2725; --stage2:#36302d; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:flex;flex-direction:column;gap:28px}
+.eyebrow{font:700 11px/1.2 var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--coral)}
+h1{margin:6px 0 8px;font-size:clamp(26px,4vw,38px);line-height:1.15;font-weight:900;text-wrap:balance}
+.lede{margin:0;max-width:62ch;color:var(--muted)}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px}
+#big{position:relative;aspect-ratio:1/1;max-width:100%;border-radius:16px;background:radial-gradient(80% 80% at 50% 40%,var(--stage2),var(--stage));overflow:hidden;touch-action:none;cursor:grab}
+#big canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:12px;bottom:10px;font:600 11px var(--mono);color:var(--muted);letter-spacing:.5px}
+.info{display:flex;flex-direction:column;gap:14px;min-width:0;padding:6px 4px}
+.info h2{margin:0;font-size:28px;font-weight:900;line-height:1.2}
+.info .title{font-weight:700;color:var(--muted)}
+.sec h3{margin:0 0 6px;font:700 10px/1 var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:var(--cream);border:1px solid var(--line);font-size:13px;font-weight:600}
+.sw{width:12px;height:12px;border-radius:50%;border:1px solid var(--line)}
+.nav{display:flex;gap:8px;margin-top:auto}
+.btn{min-height:44px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:#fcea8b;color:#211d1d}
+.btn:focus-visible,.card:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:16px;background:var(--panel);border:1px solid var(--line);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.card[aria-pressed="true"]{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral)}
+.view{aspect-ratio:1/1;max-width:100%;border-radius:12px;background:radial-gradient(80% 80% at 50% 40%,var(--stage2),var(--stage))}
+.card b{font-size:15px}
+.card small{color:var(--muted);font-size:12px}
+.note{font-size:13px;color:var(--muted);max-width:70ch}
+#grid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+@media (max-width:860px){ .stage{grid-template-columns:1fr} .shelf{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:520px){ .shelf{grid-template-columns:repeat(2,minmax(0,1fr))} }
+</style>
+
+<canvas id="grid" aria-hidden="true"></canvas>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">成大環工系 · 師長頭像試作</div>
+    <h1>15 位專任師長的黏土頭像</h1>
+    <p class="lede">依「我們的師長」海報照片整理每位老師的外觀特徵，包括髮型、髮色、眼鏡、眉形、嘴型、鬍子與服裝，再用環工系歷史島同樣的黏土風格捏成頭像。頁面上只有 3D 模型，沒有放照片。這套造型已整合進歷史島的教師角色。</p>
+  </header>
+
+  <section class="stage" aria-label="選取的頭像">
+    <div id="big"><span class="hint">拖曳旋轉 · 滾輪縮放</span></div>
+    <div class="info">
+      <div>
+        <div class="eyebrow" id="iRank"></div>
+        <h2 id="iName"></h2>
+        <div class="title" id="iTitle"></div>
+      </div>
+      <div class="sec"><h3>捏塑依據的特徵</h3><div class="chips" id="iFeat"></div></div>
+      <div class="sec"><h3>配色</h3><div class="chips" id="iCol"></div></div>
+      <div class="nav"><button class="btn" id="prev" type="button">← 上一位</button><button class="btn" id="next" type="button">下一位 →</button></div>
+    </div>
+  </section>
+
+  <section aria-label="全部頭像">
+    <div class="shelf" id="shelf"></div>
+  </section>
+  <p class="note">排序依海報的入職年度。<a href="./" style="color:var(--coral)">回到歷史島</a></p>
+</main>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* ---------- features read from the poster photos (no photos are stored) ---------- */
+const P = [
+ { id:'T01', name:'吳哲宏', title:'教授兼系主任', skin:'#efc6a3', hair:{c:'#1f1b1a', s:'sideFringe'}, glasses:null, brows:'straight', mouth:'soft',
+   outfit:{ jacket:'#2b2f3a', shirt:'#cfe0ef', tie:null }, feat:['黑色短髮','側分瀏海','不戴眼鏡','深色西裝','淺藍襯衫、開領'] },
+ { id:'T04', name:'蔡俊鴻', title:'教授', skin:'#eec3a0', hair:{c:'#5c5955', s:'sidePart'}, glasses:{t:'rect',c:'#2a2624'}, brows:'straight', mouth:'smile',
+   outfit:{ jacket:'#2a2d36', shirt:'#f6f4ef', tie:'#b3262e' }, feat:['灰黑髮、整齊側分','深色方框眼鏡','深色西裝','白襯衫配紅領帶'] },
+ { id:'T05', name:'吳義林', title:'教授', skin:'#e9bd98', hair:{c:'#a7a49e', s:'crew'}, glasses:{t:'rimless',c:'#9a9a9a'}, brows:'soft', mouth:'flat',
+   outfit:{ jacket:'#2f3a55', shirt:'#e3d3b0', tie:null }, feat:['灰白平頭','細框無框眼鏡','臉型較圓','深藍外套','米色襯衫'] },
+ { id:'T02', name:'林財富', title:'講座教授', skin:'#eec5a2', hair:{c:'#1f1b1a', s:'sidePart'}, glasses:{t:'rimless',c:'#b9b9b9'}, brows:'straight', mouth:'smile',
+   outfit:{ jacket:'#3d4250', shirt:'#3d4250', tie:null, mandarin:true }, feat:['黑髮往旁梳','無框銀邊眼鏡','深色立領外套'] },
+ { id:'T03', name:'黃良銘', title:'特聘教授', skin:'#f0c7a4', hair:{c:'#1a1716', s:'spiky'}, glasses:null, brows:'straight', mouth:'flat',
+   outfit:{ jacket:'#e8c4c4', shirt:'#1f1d1d', tie:null, tee:true }, feat:['短髮往上抓','臉型圓','不戴眼鏡','粉色襯衫配黑色內搭'] },
+ { id:'T08', name:'周佩欣', title:'副教授', skin:'#f0c9a8', hair:{c:'#1a1716', s:'longFringe'}, glasses:null, brows:'soft', mouth:'soft', fem:true,
+   outfit:{ jacket:'#b9c8d8', shirt:'#b9c8d8', tie:null, blouse:true }, feat:['黑色長直髮過肩','側分瀏海','不戴眼鏡','淺藍襯衫'] },
+ { id:'T09', name:'張智華', title:'副教授', skin:'#e8bd98', hair:{c:'#2a2321', s:'tousled'}, glasses:{t:'round',c:'#2e2420',thick:true}, brows:'straight', mouth:'flat', stubble:true,
+   outfit:{ jacket:'#2a2a2e', shirt:'#8c8f96', tie:'#6b2a2e' }, feat:['中長蓬鬆髮、蓋住耳上','粗框圓眼鏡','淡淡鬍渣','深色西裝','暗紅花紋領帶'] },
+ { id:'T10', name:'陳婉如', title:'副教授', skin:'#f1caa9', hair:{c:'#1a1716', s:'bobBangs'}, glasses:null, brows:'soft', mouth:'smile', fem:true,
+   outfit:{ jacket:'#f2efea', shirt:'#f2efea', tie:null, blouse:true }, feat:['黑色鮑伯頭','齊瀏海','不戴眼鏡','白色上衣'] },
+ { id:'T07', name:'侯文哲', title:'教授', skin:'#efc4a0', hair:{c:'#1f1b1a', s:'sideFringe'}, glasses:null, brows:'thick', mouth:'soft',
+   outfit:{ jacket:'#2f4f8f', shirt:'#e8edf2', tie:null }, feat:['黑色短髮','側邊瀏海','臉型偏方','不戴眼鏡','藍色西裝外套','條紋襯衫'] },
+ { id:'T06', name:'劉守恒', title:'特聘教授', skin:'#f1cba9', hair:{c:'#141213', s:'sweptUp'}, glasses:{t:'rect',c:'#b8955a',thin:true}, brows:'straight', mouth:'soft',
+   outfit:{ jacket:'#f4f2ee', shirt:'#f4f2ee', tie:null, blouse:true }, feat:['黑髮往上梳、頭頂有份量','細金框眼鏡','臉型瘦長','白襯衫'] },
+ { id:'T11', name:'陳必晟', title:'副教授', skin:'#ecbf9b', hair:{c:'#1f1b1a', s:'shortNeat'}, glasses:{t:'rimless',c:'#a9a9a9'}, brows:'straight', mouth:'grin',
+   outfit:{ jacket:'#2c5a6e', shirt:'#2c5a6e', tie:null, blouse:true }, feat:['黑色短髮','無框眼鏡','開口笑','藍綠色襯衫'] },
+ { id:'T12', name:'黃榮振', title:'副教授', skin:'#f2c6a6', hair:{c:'#3a332e', s:'shaved'}, glasses:null, brows:'soft', mouth:'flat', beard:true,
+   outfit:{ jacket:'#2a3346', shirt:'#2a3346', tie:null, blouse:true }, feat:['頭頂光亮、兩側極短','八字鬍加下巴鬍','不戴眼鏡','深藍外套'] },
+ { id:'T13', name:'林聖倫', title:'副教授', skin:'#eec29e', hair:{c:'#161414', s:'quiff'}, glasses:null, brows:'thick', mouth:'grin',
+   outfit:{ jacket:'#25262b', shirt:'#5a6f8f', tie:null }, feat:['兩側推短','前額頭髮往上梳','露齒大笑','黑色西裝外套','藍色花紋襯衫'] },
+ { id:'T14', name:'李孟珊', title:'副教授', skin:'#f4d2b6', hair:{c:'#7a4a2e', s:'longWavy'}, glasses:null, brows:'soft', mouth:'grin', fem:true,
+   outfit:{ jacket:'#f3e9e0', shirt:'#f3e9e0', tie:null, blouse:true }, feat:['棕色長捲髮','側分','露齒笑','不戴眼鏡'] },
+ { id:'T15', name:'徐玉眉', title:'副教授', skin:'#f2cdb0', hair:{c:'#6b4532', s:'shoulder'}, glasses:null, brows:'soft', mouth:'lips', fem:true,
+   outfit:{ jacket:'#f1ece4', shirt:'#f1ece4', tie:null, blouse:true }, feat:['棕色及肩直髮','側分','紅唇','不戴眼鏡'] }
+];
+
+/* ---------- clay head builder ---------- */
+const H=1.6;
+const mats=new Map();
+function mat(c,o={}){ const k=c+JSON.stringify(o); if(!mats.has(k)) mats.set(k,new THREE.MeshStandardMaterial({color:c,roughness:o.r??.72,metalness:o.m??0,transparent:!!o.op,opacity:o.op??1})); return mats.get(k); }
+const SPH=new THREE.SphereGeometry(1,40,28), BOX=new THREE.BoxGeometry(1,1,1), CYL=new THREE.CylinderGeometry(1,1,1,28), CONE=new THREE.ConeGeometry(1,1,18);
+const RB=new RoundedBoxGeometry(1,1,1,3,.18), CAP=new THREE.CapsuleGeometry(1,1,8,20);
+function add(g,geo,m,p,s,r=[0,0,0]){ const o=new THREE.Mesh(geo,m); o.position.set(...p); o.scale.set(...s); o.rotation.set(...r); o.castShadow=true; o.receiveShadow=true; g.add(o); return o; }
+const ell=(g,m,p,s,r)=>add(g,SPH,m,p,s,r);
+
+function hairStyle(g,p){
+  const m=mat(p.hair.c,{r:.8}), s=p.hair.s;
+  const cap=(c=[0,H+.18,-.2],r=1.04,sy=.97)=>ell(g,m,c,[r,r*sy,r]);
+  const fringe=(x=0,y=H+.6,z=.78,w=.85,h=.24,rz=0)=>ell(g,m,[x,y,z],[w,h,.32],[0,0,rz]);
+  switch(s){
+    case 'sideFringe': cap(); fringe(.18,H+.58,.74,.82,.26,-.3); ell(g,m,[-.5,H+.72,.5],[.45,.3,.4]); break;
+    case 'sidePart': cap([0,H+.2,-.18],1.05); ell(g,m,[.22,H+.78,.25],[.95,.36,.85],[0,0,-.12]); add(g,BOX,mat('#00000033',{op:.35}),[-.42,H+.96,.25],[.03,.02,.8]); ell(g,m,[.35,H+.62,.68],[.7,.22,.3],[0,0,-.25]); break;
+    case 'crew': cap([0,H+.14,-.18],1.03,.95); fringe(0,H+.62,.7,.8,.14); break;
+    case 'spiky': cap([0,H+.16,-.2],1.03); for(let i=0;i<16;i++){ const a=i/16*Math.PI*2, rr=.25+((i*7)%5)*.08; add(g,CONE,m,[Math.cos(a)*rr*.9,H+1.02,Math.sin(a)*rr*.8+.1],[.2,.42,.2],[Math.sin(a)*.35,0,-Math.cos(a)*.35]); } add(g,CONE,m,[0,H+1.12,.25],[.22,.48,.22],[.3,0,0]); break;
+    case 'longFringe': cap(); add(g,RB,m,[0,H-.55,-.58],[2.05,2.1,.5]); for(const sx of [-1,1]) ell(g,m,[sx*.98,H-.6,.18],[.3,1.35,.42]); fringe(.2,H+.55,.76,.9,.24,-.35); break;
+    case 'tousled': cap([0,H+.22,-.12],1.1); for(const [x,y,z,r] of [[-.6,H+.8,.45,.38],[.1,H+.95,.5,.4],[.6,H+.75,.45,.36],[-.95,H+.15,.15,.34],[.95,H+.15,.15,.34],[-.3,H+.62,.78,.3],[.35,H+.6,.78,.28]]) ell(g,m,[x,y,z],[r,r*.85,r]); break;
+    case 'bobBangs': cap([0,H+.2,-.16],1.06); for(const sx of [-1,1]) ell(g,m,[sx*.93,H-.22,.05],[.36,.85,.7]); add(g,RB,m,[0,H-.3,-.52],[1.95,1.1,.62]); add(g,RB,m,[0,H+.5,.8],[1.35,.26,.3]); break;
+    case 'sweptUp': cap([0,H+.16,-.2],1.03); ell(g,m,[0,H+.98,.38],[.85,.48,.72],[-.35,0,0]); ell(g,m,[.25,H+.85,.62],[.5,.3,.35],[-.4,0,-.2]); break;
+    case 'shortNeat': cap(); fringe(0,H+.6,.76,.95,.2,0); break;
+    case 'shaved': ell(g,m,[0,H-.02,-.32],[1.0,.82,.9]); for(const sx of [-1,1]) ell(g,m,[sx*.92,H+.1,-.05],[.16,.45,.5]); break;
+    case 'quiff': ell(g,m,[0,H+.24,-.22],[.98,.93,1.0]); ell(g,m,[.08,H+1.0,.42],[.72,.46,.62],[-.4,0,-.12]); ell(g,m,[.15,H+.82,.7],[.45,.26,.32],[-.5,0,-.2]); break;
+    case 'longWavy': cap([.06,H+.2,-.16],1.06); ell(g,m,[.42,H+.78,.4],[.8,.42,.7],[0,0,-.3]); add(g,RB,m,[0,H-.65,-.55],[2.1,2.2,.55]); for(const sx of [-1,1]){ ell(g,m,[sx*1.0,H-.55,.15],[.34,1.3,.48]); for(let k=0;k<3;k++) ell(g,m,[sx*(.95-k*.08),H-1.6+k*.0,.12-k*.22],[.3,.3,.3]); } for(let k=0;k<5;k++) ell(g,m,[-.8+k*.4,H-1.75,-.55],[.3,.3,.3]); break;
+    case 'shoulder': cap([.04,H+.2,-.16],1.06); ell(g,m,[.4,H+.75,.42],[.75,.38,.62],[0,0,-.3]); add(g,RB,m,[0,H-.45,-.55],[2.05,1.7,.52]); for(const sx of [-1,1]) ell(g,m,[sx*.98,H-.45,.18],[.32,1.05,.46]); break;
+  }
+}
+function glassesOf(g,p){
+  const gl=p.glasses; if(!gl) return;
+  const m=mat(gl.c,{r:.35,m:.4}), lens=mat('#dfeef5',{op:.22,r:.1});
+  const ex=.36, ey=H+.02, ez=.98;
+  for(const sx of [-1,1]){
+    if(gl.t==='round'){ const t=new THREE.Mesh(new THREE.TorusGeometry(.23,gl.thick?.045:.025,10,32),m); t.position.set(sx*ex,ey,ez); g.add(t); }
+    else if(gl.t==='rect'){ const w=.46,h=.3,th=gl.thin?.022:.04; add(g,BOX,m,[sx*ex,ey+h/2,ez],[w,th,th]); add(g,BOX,m,[sx*ex,ey-h/2,ez],[w,th,th]); add(g,BOX,m,[sx*ex-w/2,ey,ez],[th,h,th]); add(g,BOX,m,[sx*ex+w/2,ey,ez],[th,h,th]); }
+    else { add(g,BOX,m,[sx*ex,ey+.14,ez],[.44,.022,.022]); }
+    add(g,BOX,lens,[sx*ex,ey,ez-.005],[.42,.28,.01]);
+    add(g,BOX,m,[sx*.95,ey+.1,.45],[.02,.02,.95]);
+  }
+  add(g,BOX,m,[0,ey+.08,ez+.02],[.16,.025,.025]);
+}
+function face(g,p){
+  const ink=mat('#211d1d',{r:.4}), white=mat('#ffffff',{r:.3}), hairM=mat(p.hair.c,{r:.8});
+  for(const sx of [-1,1]){
+    ell(g,ink,[sx*.35,H+.02,.92],[.1,.14,.06]);
+    ell(g,white,[sx*.35+.035,H+.07,.975],[.03,.03,.02]);
+    const thick=p.brows==='thick'?.07:p.brows==='soft'?.04:.055;
+    add(g,BOX,hairM,[sx*.35,H+.26,.93],[.3,thick,.06],[0,0,sx*(p.brows==='soft'?-.12:-.05)]);
+    ell(g,mat('#f2a7a0',{r:.9}),[sx*.6,H-.2,.8],[.15,.08,.04]);
+  }
+  ell(g,mat(p.skin,{r:.7}),[0,H-.08,.98],[.12,.1,.1]);
+  const mo=p.mouth;
+  if(mo==='grin'){ ell(g,mat('#7a2e2a',{r:.6}),[0,H-.4,.9],[.26,.13,.08]); add(g,BOX,white,[0,H-.35,.96],[.34,.06,.03]); }
+  else if(mo==='lips'){ ell(g,mat('#c43a3e',{r:.5}),[0,H-.4,.93],[.2,.065,.06]); }
+  else if(mo==='smile'){ const t=new THREE.Mesh(new THREE.TorusGeometry(.17,.03,8,20,Math.PI),mat('#8a4a3a')); t.rotation.set(0,0,Math.PI); t.position.set(0,H-.32,.93); g.add(t); }
+  else if(mo==='soft'){ const t=new THREE.Mesh(new THREE.TorusGeometry(.13,.025,8,20,Math.PI*.8),mat('#8a4a3a')); t.rotation.set(0,0,Math.PI*1.1); t.position.set(0,H-.33,.94); g.add(t); }
+  else { add(g,BOX,mat('#8a4a3a'),[0,H-.38,.95],[.22,.035,.03]); }
+  if(p.beard){ const b=mat('#3a332e',{r:.85}); ell(g,b,[0,H-.26,.94],[.3,.06,.06]); ell(g,b,[0,H-.66,.8],[.2,.16,.14]); }
+  if(p.stubble){ ell(g,mat('#b89a82',{r:.95,op:.55}),[0,H-.5,.66],[.62,.32,.42]); }
+}
+function bust(g,p){
+  const o=p.outfit, jm=mat(o.jacket,{r:.75}), sm=mat(o.shirt,{r:.7});
+  add(g,CYL,mat(p.skin),[0,.52,0],[.34,.4,.34]);
+  const sh=add(g,CAP,jm,[0,.12,0],[.62,1.05,.62],[0,0,Math.PI/2]);
+  add(g,RB,jm,[0,-.32,0],[1.9,.75,1.05]);
+  if(!o.blouse && !o.mandarin){
+    add(g,BOX,sm,[0,.12,.52],[.38,.62,.1],[.0,0,0]);
+    for(const sx of [-1,1]) add(g,BOX,jm,[sx*.24,.1,.6],[.18,.75,.05],[0,0,sx*.32]);
+    if(o.tee) add(g,BOX,mat(o.shirt),[0,.3,.54],[.24,.2,.06]);
+    if(o.tie){ add(g,BOX,mat(o.tie,{r:.6}),[0,.05,.58],[.1,.48,.04]); add(g,BOX,mat(o.tie,{r:.6}),[0,.36,.58],[.14,.1,.05]); }
+    for(const sx of [-1,1]) add(g,BOX,mat(o.tee?o.jacket:o.shirt),[sx*.12,.42,.48],[.16,.1,.1],[0,0,sx*.6]);
+  } else if(o.mandarin){ add(g,CYL,jm,[0,.38,0],[.42,.14,.42]); add(g,BOX,mat('#20232b'),[0,.1,.62],[.03,.6,.03]); }
+  else { for(const sx of [-1,1]) add(g,BOX,sm,[sx*.12,.42,.42],[.18,.1,.14],[0,0,sx*.5]); }
+  void sh;
+}
+function makeHead(p){
+  const g=new THREE.Group();
+  bust(g,p);
+  const skin=mat(p.skin,{r:.7});
+  ell(g,skin,[0,H,0],[1,1.02,.96]);
+  for(const sx of [-1,1]) ell(g,skin,[sx*1.0,H-.05,.0],[.18,.28,.13]);
+  face(g,p); hairStyle(g,p); glassesOf(g,p);
+  return g;
+}
+
+/* ---------- lighting shared by both renderers ---------- */
+function lights(scene){
+  scene.add(new THREE.HemisphereLight(0xfff6ea,0x8a7a6a,1.4));
+  const d=new THREE.DirectionalLight(0xfff1de,2.2); d.position.set(3,5,6); d.castShadow=false; scene.add(d);
+  const f=new THREE.DirectionalLight(0xbfd6ff,.6); f.position.set(-4,2,-3); scene.add(f);
+}
+
+/* ---------- big stage ---------- */
+const bigEl=document.getElementById('big');
+const big=new THREE.WebGLRenderer({antialias:true,alpha:true}); big.setPixelRatio(Math.min(devicePixelRatio,2)); big.outputColorSpace=THREE.SRGBColorSpace; big.toneMapping=THREE.ACESFilmicToneMapping;
+bigEl.prepend(big.domElement);
+const bigScene=new THREE.Scene(); lights(bigScene);
+const bigCam=new THREE.PerspectiveCamera(30,1,.1,100); bigCam.position.set(2.2,1.9,7.4);
+const orbit=new OrbitControls(bigCam,big.domElement); orbit.target.set(0,1.15,0); orbit.enableDamping=true; orbit.enablePan=false; orbit.minDistance=3.5; orbit.maxDistance=12; orbit.update();
+let bigHead=null, cur=0;
+function sizeBig(){ const r=bigEl.getBoundingClientRect(); big.setSize(r.width,r.height,false); bigCam.aspect=r.width/r.height; bigCam.updateProjectionMatrix(); }
+new ResizeObserver(sizeBig).observe(bigEl);
+
+/* ---------- shelf: one canvas, one viewport per card ---------- */
+const shelf=document.getElementById('shelf');
+const gridCanvas=document.getElementById('grid');
+const grid=new THREE.WebGLRenderer({canvas:gridCanvas,antialias:true,alpha:true}); grid.setPixelRatio(Math.min(devicePixelRatio,1.75)); grid.outputColorSpace=THREE.SRGBColorSpace; grid.toneMapping=THREE.ACESFilmicToneMapping; grid.setScissorTest(true); grid.setClearColor(0x000000,0);
+const cells=P.map((p,i)=>{
+  const b=document.createElement('button'); b.className='card'; b.type='button'; b.setAttribute('aria-pressed','false');
+  b.innerHTML=`<div class="view"></div><b>${p.name}</b><small>${p.title}</small>`;
+  b.addEventListener('click',()=>select(i,true)); shelf.appendChild(b);
+  const sc=new THREE.Scene(); lights(sc); const h=makeHead(p); sc.add(h);
+  const cam=new THREE.PerspectiveCamera(30,1,.1,100); cam.position.set(1.2,1.7,6.8); cam.lookAt(0,1.3,0);
+  return { b, view:b.querySelector('.view'), sc, h, cam };
+});
+
+function select(i,scroll){
+  cur=(i+P.length)%P.length; const p=P[cur];
+  if(bigHead){ bigScene.remove(bigHead); }
+  bigHead=makeHead(p); bigScene.add(bigHead);
+  document.getElementById('iRank').textContent=`入職序 ${String(cur+1).padStart(2,'0')} / ${P.length}`;
+  document.getElementById('iName').textContent=p.name;
+  document.getElementById('iTitle').textContent=p.title;
+  document.getElementById('iFeat').innerHTML=p.feat.map(f=>`<span class="chip">${f}</span>`).join('');
+  const cols=[['膚色',p.skin],['髮色',p.hair.c],['外套',p.outfit.jacket],['內搭',p.outfit.shirt]].concat(p.outfit.tie?[['領帶',p.outfit.tie]]:[]).concat(p.glasses?[['鏡框',p.glasses.c]]:[]);
+  document.getElementById('iCol').innerHTML=cols.map(([n,c])=>`<span class="chip"><i class="sw" style="background:${c}"></i>${n}</span>`).join('');
+  cells.forEach((c,k)=>c.b.setAttribute('aria-pressed',String(k===cur)));
+  if(scroll && innerWidth<860) bigEl.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('prev').addEventListener('click',()=>select(cur-1));
+document.getElementById('next').addEventListener('click',()=>select(cur+1));
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function frame(t){
+  requestAnimationFrame(frame);
+  const s=t/1000;
+  orbit.update();
+  if(bigHead) bigHead.rotation.y = RM.matches ? 0 : Math.sin(s*.5)*.18;
+  big.render(bigScene,bigCam);
+  const W=innerWidth, Hh=innerHeight;
+  if(gridCanvas.width!==Math.floor(W*grid.getPixelRatio())||gridCanvas.height!==Math.floor(Hh*grid.getPixelRatio())) grid.setSize(W,Hh,false);
+  grid.setScissor(0,0,W,Hh); grid.clear();
+  cells.forEach((c,i)=>{
+    const r=c.view.getBoundingClientRect();
+    if(r.bottom<0||r.top>Hh||r.right<0||r.left>W) return;
+    c.h.rotation.y = RM.matches ? .25 : Math.sin(s*.7+i*.6)*.55;
+    const y=Hh-r.bottom;
+    grid.setViewport(r.left,y,r.width,r.height); grid.setScissor(r.left,y,r.width,r.height);
+    c.cam.aspect=r.width/r.height; c.cam.updateProjectionMatrix();
+    grid.render(c.sc,c.cam);
+  });
+}
+select(0,false); sizeBig(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
