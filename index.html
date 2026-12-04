@@ -149,8 +149,78 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #legend{position:fixed;z-index:31;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;gap:14px;align-items:center;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600}
 #legend span{display:inline-flex;align-items:center;gap:6px}
 
+/* ---------- history timeline ---------- */
+#hist{position:fixed;z-index:33;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(700px,calc(100vw - 720px));min-width:min(540px,calc(100vw - 32px));border-radius:20px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:6px}
+.hist-top{display:flex;gap:14px;align-items:flex-start}
+.hist-year{display:flex;flex-direction:column;gap:2px;min-width:96px}
+.hist-year b{font:italic 700 40px/1 var(--num);font-variant-numeric:tabular-nums}
+#histRoc{font-size:12px;color:var(--muted);font-weight:700}
+.hist-meta{flex:1;min-width:0;padding-top:2px}
+.hist-era{font-weight:900;font-size:15px;line-height:1.3}
+.hist-ev{margin:4px 0 0;font-size:13px;line-height:1.55;color:#3c3532}
+.hist-ev a{color:var(--teal);font-weight:700;font-size:12px;text-underline-offset:2px}
+.hist-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.hist-prev{font:700 11px var(--mono);color:var(--muted)}
+.hist-btns{display:flex;gap:6px;align-items:center;flex:none}
+.hist-btns .tbtn{min-height:40px}
+.hist-btns .tbtn:disabled{opacity:.45;cursor:default;background:rgba(255,255,255,.5)}
+#histPlay{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+#histPlay:hover{background:var(--coral);border-color:var(--coral);color:#fff}
+.hist-track{position:relative;height:32px}
+#histRange{position:absolute;left:0;right:0;top:12px;width:100%;margin:0;accent-color:var(--coral);cursor:pointer}
+.hist-ticks{position:absolute;left:0;right:0;top:0;height:12px}
+.hist-tick{position:absolute;top:1px;left:calc(8px + (100% - 16px) * var(--p));transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:var(--c);border:2px solid #fff;padding:0;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.hist-tick:hover,.hist-tick.on{width:14px;height:14px;top:-1px;box-shadow:0 0 0 2px var(--ink)}
+.hist-axis{position:relative;height:16px;font-size:11px;color:var(--muted)}
+.hist-axis span{position:absolute;left:calc(8px + (100% - 16px) * var(--p));transform:translateX(-50%);white-space:nowrap}
+.hist-axis span:first-child{left:0;transform:none}
+.hist-axis span:last-child{left:100%;transform:translateX(-100%)}
+.hist-axis b{font-family:var(--mono);color:var(--ink)}
+.hist-people{margin:2px 0 0;font-size:12.5px;line-height:1.5}
+.hist-note{margin:0;font-size:11px;color:var(--muted);line-height:1.45}
+body.hist-open #legend{bottom:calc(300px + env(safe-area-inset-bottom,0px))}
+#stage>canvas{transition:filter .5s}
+.ilabel.era-off{opacity:.38}
+.ilabel.then{background:#a34e34;color:#fff}
+.ilabel.then b{background:#fff;color:#a34e34}
+.era-note{color:#8a4a2a;font-weight:700}
+
+/* ---------- overview dashboard (log panel) ---------- */
+.log-tabs{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+#log.ov-mode{max-height:min(74vh,calc(100vh - 140px))}
+body.hist-open #log.ov-mode{max-height:calc(100vh - 380px)}
+.ov{overflow:auto;overscroll-behavior:contain;padding:0 14px 14px;flex:1;min-height:0}
+.ov h4{margin:14px 0 6px;font:700 10px/1.2 var(--mono);letter-spacing:2px;color:var(--muted)}
+.ov-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ov-kpi div{background:#fff;border-radius:10px;padding:8px 7px 7px;box-shadow:var(--chip-shadow);min-width:0}
+.ov-kpi b{display:block;font:italic 700 22px/1 var(--num);color:var(--coral);font-variant-numeric:tabular-nums}
+.ov-kpi span{display:block;font-size:10.5px;line-height:1.3;color:var(--muted);margin-top:4px}
+.ov-mile{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ov-mile button{border:1px solid var(--line);background:var(--cream);border-radius:10px;padding:6px 7px;cursor:pointer;text-align:left;font:inherit;color:inherit;min-width:0}
+.ov-mile button:hover{background:var(--yellow)}
+.ov-mile b{display:block;font:700 13px var(--mono)}
+.ov-mile span{font-size:11px;color:var(--muted)}
+.ov-line{width:100%;height:auto;display:block;font:10px var(--mono)}
+.ov-line text{fill:var(--muted)}
+.ov-line .ov-peak{fill:var(--ink);font-weight:700}
+.ov-hit{cursor:pointer}
+.ov-cap{margin:4px 0 0;font-size:11px;color:var(--muted);line-height:1.45}
+.ov-bars{display:flex;flex-direction:column;gap:6px}
+.ov-bar{display:grid;grid-template-columns:120px 1fr 24px;gap:8px;align-items:center;font-size:12px}
+.ov-lab{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov-lab i{width:8px;height:8px;border-radius:50%;flex:none}
+.ov-track{height:8px;border-radius:9px;background:rgba(33,29,29,.07);overflow:hidden}
+.ov-track span{display:block;height:100%;border-radius:9px}
+.ov-bar b{font:700 12px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.ov-isles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.ov-isles button{display:flex;align-items:center;gap:6px;padding:4px 6px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;font:inherit;font-size:12px;color:inherit;text-align:left;min-width:0;min-height:32px}
+.ov-isles button:hover{background:var(--yellow)}
+.ov-isles .tglyph{width:22px;height:22px;font-size:12px;border-radius:6px}
+.ov-isles span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov-isles b{font:700 11px var(--mono);color:var(--muted)}
+
 /* ---------- log ---------- */
-#log{position:fixed;z-index:24;top:calc(16px + env(safe-area-inset-top,0px));right:350px;width:292px;max-height:46vh;border-radius:18px;display:flex;flex-direction:column}
+#log{position:fixed;z-index:24;top:calc(16px + env(safe-area-inset-top,0px));right:350px;width:320px;max-height:46vh;border-radius:18px;display:flex;flex-direction:column}
 body.side-closed #log{right:max(16px,env(safe-area-inset-right,0px))}
 .log-head{display:flex;align-items:center;gap:8px;padding:12px 12px 8px 14px;flex:none;flex-wrap:wrap}
 .log-head h3{margin:0;font-size:15px;font-weight:900;flex:1}
@@ -176,8 +246,14 @@ body.side-closed #log{right:max(16px,env(safe-area-inset-right,0px))}
 .ilabel.dim{opacity:.42}
 .ilabel.compact{padding-right:4px}
 .ilabel.compact span{display:none}
-.pin{pointer-events:auto;cursor:pointer;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:#fff;font-size:15px;font-weight:900;box-shadow:0 0 0 3px #fff,var(--chip-shadow)}
-.pin.on{background:var(--ink)}
+.pin{pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:999px;background:#fff;color:var(--ink);font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 0 0 2px var(--coral),var(--chip-shadow);transition:opacity .2s}
+.pin b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:#fff;font-size:13px;font-weight:900;flex:none}
+.pin.on{background:var(--ink);color:var(--cream);box-shadow:0 0 0 2px var(--ink),var(--chip-shadow)}
+.pin.compact{padding-right:3px}
+.pin.compact span{display:none}
+.pin.era-off{opacity:.6;box-shadow:0 0 0 2px #b9a99a,var(--chip-shadow)}
+.pin.era-off b{background:#b9a99a}
+.pin small{font:700 10px var(--mono);color:var(--muted)}
 .bubble{background:#fff;border-radius:10px;padding:3px 8px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:var(--chip-shadow);position:relative}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:#fff;transform:translateX(-50%) rotate(45deg)}
 .lbl-off{visibility:hidden!important}
@@ -222,6 +298,13 @@ body.side-closed #log{right:max(16px,env(safe-area-inset-right,0px))}
   body.side-closed #log{right:max(16px,env(safe-area-inset-right,0px))}
   #legend{bottom:auto;top:calc(72px + env(safe-area-inset-top,0px));left:auto;right:max(16px,env(safe-area-inset-right,0px));transform:none;flex-direction:column;align-items:flex-start;gap:4px;border-radius:14px}
   .steps{grid-template-columns:1fr}
+  #hist{left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));transform:none;width:auto;min-width:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:12px}
+  .hist-top{flex-wrap:wrap;gap:8px 12px}
+  .hist-year b{font-size:32px}
+  .hist-btns{width:100%}
+  .hist-btns .tbtn{flex:1;justify-content:center}
+  #log.ov-mode{max-height:62vh}
+  body.hist-open #legend{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .live i{animation:none}
@@ -288,6 +371,7 @@ body.side-closed #log{right:max(16px,env(safe-area-inset-right,0px))}
     <button class="hbtn" type="button" data-tg="paused" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><span data-en="Pause">暫停</span></button>
     <button class="hbtn" type="button" data-tg="bird" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v4M12 3 9 6M12 3l3 3"/><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M5 15h14M12 10v10"/></svg><span data-en="Top view">鳥瞰</span></button>
     <button class="hbtn" type="button" data-tg="music" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span data-en="Music">音樂</span></button>
+    <button class="hbtn" type="button" data-tg="hist" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/><path d="M12 7.5V12l3 2"/></svg><span data-en="History">系史</span></button>
     <button class="hbtn" type="button" data-tg="log" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg><span data-en="Log">日誌</span></button>
   </div>
 </nav>
@@ -300,12 +384,26 @@ body.side-closed #log{right:max(16px,env(safe-area-inset-right,0px))}
   <span><svg width="34" height="8" viewBox="0 0 34 8"><path d="M3 4h30" stroke="#db6a41" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 7"/></svg><span data-en="Pending">籌備中</span></span>
 </div>
 
+<section id="hist" class="glass" hidden aria-label="系史時間軸" data-en-label="History timeline">
+  <div class="hist-top">
+    <div class="hist-year"><span class="eyebrow" data-en="History timeline">系史時間軸</span><b id="histYear">2026</b><span id="histRoc"></span></div>
+    <div class="hist-meta"><div class="hist-era" id="histEra"></div><p id="histEvent" class="hist-ev"></p></div>
+    <div class="hist-btns"><button id="histPlay" class="tbtn" type="button"></button><button id="histNow" class="tbtn" type="button" data-en="Today">回到現在</button><button id="histClose" class="iconbtn" type="button" aria-label="關閉系史時間軸" data-en-label="Close history timeline">×</button></div>
+  </div>
+  <div class="hist-track"><div id="histTicks" class="hist-ticks"></div><input id="histRange" type="range" min="1949" max="2026" step="1" value="2026" aria-label="年份" data-en-label="Year"></div>
+  <div id="histAxis" class="hist-axis"></div>
+  <p id="histPeople" class="hist-people"></p>
+  <p class="hist-note" data-en="Faculty start years for current staff are not recorded yet, so they appear only at Today. Buildings without a known year stay in place.">現任師長與系辦同仁的到職年尚未收錄，拖回過去時暫時不出現，回到「現在」就會回來；沒有年份資料的建物維持原樣。</p>
+</section>
+
 <section id="log" class="glass" hidden aria-label="系館日誌">
   <div class="log-head">
     <h3 data-en="Department log">系館日誌</h3><span class="live"><i></i>LIVE</span>
-    <select id="logFilter" aria-label="依協作線篩選"></select>
+    <div class="tabs log-tabs" role="tablist"><button class="tab" id="logTabOv" role="tab" type="button" aria-selected="true" data-en="Overview">系所概況</button><button class="tab" id="logTabLog" role="tab" type="button" aria-selected="false" data-en="Log">日誌</button></div>
+    <select id="logFilter" aria-label="依協作線篩選" hidden></select>
   </div>
-  <ol id="logList"></ol>
+  <div id="logOverview" class="ov"></div>
+  <ol id="logList" hidden></ol>
 </section>
 
 <div id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
@@ -315,7 +413,7 @@ body.side-closed #log{right:max(16px,env(safe-area-inset-right,0px))}
     <ol class="steps">
       <li><b>1</b><span data-en="Drag to orbit, scroll or pinch to zoom. Arrow keys rotate too.">拖曳旋轉、滾輪或雙指縮放；方向鍵也能轉。</span></li>
       <li><b>2</b><span data-en="Tap an island, a building or a tiny person to open its card.">點一座島、一棟建物或一個小人，左側會打開它的卡片。</span></li>
-      <li><b>3</b><span data-en="Turn on Links and Log to watch people carry things between isles.">打開「協作線」與「日誌」，看人物在島與島之間搬運交接。</span></li>
+      <li><b>3</b><span data-en="Press History and drag the years back to 1949: people and buildings return to how the department looked then.">按「系史」把年份拖回 1949 年，島上的人物與建物會回到那個年代。</span></li>
     </ol>
     <div class="help-foot"><span data-en="Faculty and office staff come from the department website; everything else is fictional demo data.">教師與系辦人員名單取自環工系官網；其餘人物、事件與數字為虛構示範資料。</span><button id="helpOk" class="btn" type="button" data-en="Start exploring">開始探索</button></div>
   </div>
@@ -679,6 +777,55 @@ const DATA = {
     { id:'F28', from:'Y', to:'Q', cargo:'laptop', role:'grad', ev:'thematic', n:2, zh:'碳盤查資料', en:'Carbon inventory data', d:'永續環境實驗所的盤查數據，帶到生命週期評估島建模。', de:'Inventory data from the institute goes to the LCA isle for modelling.' },
     { id:'F29', from:'Q', to:'C', cargo:'blueprint', role:'grad', ev:'thematic', n:2, zh:'產品足跡比較', en:'Footprint comparison', d:'把產品的生命週期結果交給循環經濟島，比較回收與再製的方案。', de:'LCA results go to the circular-economy isle to compare recycling options.' }
   ],
+  /* 系史時間軸：年份與來源（2026-12 查證）。since = 哪一年起出現在島上；沒有年份資料的島嶼與人物一律保留 */
+  history:{
+    min:1949, max:2026,
+    src:{
+      dept:['成大環工系系所簡介（系所沿革）','https://ev.ncku.edu.tw/var/file/184/1184/img/430253964.pdf'],
+      roll:['環工系系史名單（曾任師長與職員）',null],
+      station:['聯合新聞網：台南火車站古蹟修復','https://udn.com/news/story/7326/9403260'],
+      lib:['1111 人力銀行新聞：成大總圖設計圖組獲指定為古物','https://www.1111.com.tw/news/jobns/164369'],
+      epa:['Wikipedia：Ministry of Environment (Taiwan)','https://en.wikipedia.org/wiki/Ministry_of_Environment_(Taiwan)'],
+      stsp:['Wikipedia：Tainan Science Park','https://en.wikipedia.org/wiki/Tainan_Science_Park'],
+      camp:['UNews：第 24 屆成大環境生態研習營','https://www.unews.com.tw/News/Info/3182'],
+      serl:['成大研究成果平台：永續環境實驗所','https://researchoutput.ncku.edu.tw/zh/organisations/sustainable-environment-research-laboratories/'],
+      ash:['公視新聞網：全台首座焚化底渣廠啟用','https://news.pts.org.tw/article/411871'],
+      fs8:['聯合新聞網：福衛八號首顆衛星齊柏林升空','https://udn.com/news/story/7240/9164210'],
+      green:['工商時報：成大攜 15 校培育綠領人才','https://www.ctee.com.tw/news/20260817701646-431204']
+    },
+    events:[
+      { y:1900, k:'city', zh:'台南車站設站', en:'Tainan Station opens', s:'station' },
+      { y:1936, k:'city', zh:'現存的台南車站站體落成', en:'Today’s Tainan Station building completed', s:'station' },
+      { y:1949, k:'people', zh:'高肇藩老師到校，是系史名單裡最早的一位', en:'Kao Chao-fan joins, the earliest name on the department roll', s:'roll' },
+      { y:1956, k:'dept', zh:'土木系衛生工程試驗室成立，與美國普渡大學合作，是台灣最早的環境工程實驗室', en:'Sanitary Engineering Lab founded in Civil Engineering with Purdue University, Taiwan’s first environmental engineering lab', s:'dept' },
+      { y:1959, k:'dept', zh:'土木系研究所衛生工程組（碩士班）成立', en:'Sanitary engineering master’s group founded in Civil Engineering', s:'dept' },
+      { y:1959, k:'campus', zh:'成大總圖書館落成', en:'NCKU main library completed', s:'lib', lm:'成大圖書館' },
+      { y:1966, k:'dept', zh:'水利系成立衛生工程組', en:'Hydraulic Engineering sets up a sanitary engineering group', s:'dept' },
+      { y:1972, k:'dept', zh:'土木系衛生工程組（學士班）成立', en:'Undergraduate sanitary engineering group founded', s:'dept' },
+      { y:1976, k:'dept', zh:'環境工程學系正式成立，是全國第一個環工系', en:'Department of Environmental Engineering founded, the first in Taiwan', s:'dept' },
+      { y:1980, k:'dept', zh:'碩士班成立', en:'Master’s programme founded', s:'dept' },
+      { y:1986, k:'dept', zh:'博士班成立', en:'PhD programme founded', s:'dept' },
+      { y:1987, k:'gov', zh:'行政院環境保護署成立', en:'Environmental Protection Administration founded', s:'epa', lm:'環境部' },
+      { y:1997, k:'city', zh:'南部科學園區台南園區開園', en:'Tainan Science Park opens', s:'stsp', lm:'台南科學園區' },
+      { y:1997, k:'dept', zh:'環境生態研習營開辦（依 2020 年第 24 屆推算）', en:'EnvE Camp begins (counted back from the 24th camp in 2020)', s:'camp', lm:'環研營' },
+      { y:2002, k:'dept', zh:'遷入成功校區新系館', en:'Moves into the new building on Cheng Kung campus', s:'dept', item:'L1' },
+      { y:2013, k:'dept', zh:'整合四個研究中心，成立永續環境實驗所', en:'Four research centres merge into the Sustainable Environment Research Laboratories', s:'serl', isl:'Y' },
+      { y:2018, k:'city', zh:'全國第一座公有焚化底渣處理廠在台南啟用', en:'Taiwan’s first public incinerator bottom-ash plant opens in Tainan', s:'ash', lm:'焚化廠' },
+      { y:2023, k:'gov', zh:'環保署升格為環境部', en:'EPA becomes the Ministry of Environment', s:'epa', lm:'環境部' },
+      { y:2025, k:'city', zh:'福衛八號首顆衛星「齊柏林」升空', en:'FORMOSAT-8’s first satellite launches', s:'fs8' },
+      { y:2026, k:'dept', zh:'成大承辦環境部淨零綠領人才南區培育中心', en:'NCKU hosts the Ministry’s southern green-skills training centre', s:'green', lm:'環境部' }
+    ],
+    since:{ items:{ L1:2002 }, islands:{ Y:2013 }, landmarks:{ '台南科學園區':1997, '環境部':1987, '成大圖書館':1959, '環研營':1997 }, satellite:2025 },
+    rename:{ '環境部':{ before:2023, zh:'環保署', en:'Environmental Protection Administration' } },
+    oldHall:{ name:'那些年我們的系館', until:2002 },
+    eras:[
+      { y:1949, zh:'土木系時期', en:'Civil Engineering years' },
+      { y:1956, zh:'衛生工程試驗室時期', en:'Sanitary Engineering Lab' },
+      { y:1972, zh:'土木系衛生工程組', en:'Sanitary engineering group' },
+      { y:1976, zh:'環工系 · 舊系館時期', en:'EnvE · old building' },
+      { y:2002, zh:'環工系 · 成功校區新系館', en:'EnvE · Cheng Kung campus' }
+    ]
+  },
   dayCycle:[
     { start:360,  end:480,  zh:'晨間採樣', en:'Morning sampling', items:['W4','A2','G1','W1','P1'] },
     { start:480,  end:720,  zh:'上課時段', en:'Classes', items:['E3','I3','T4','S1','M1'] },
@@ -909,8 +1056,8 @@ function fail(err){
 /* ---------- global state ---------- */
 const S = {
   clock:600, paused:false, RM:false, mobile:false, sel:null, dirty:true, envKey:-1, slot:-2, simT:0,
-  night:0, fly:null, camDist:30, lastT:0, tab:'topics', query:'', sideOpen:true, logFilter:'all',
-  tg:{ names:false, cargo:true, flows:false, paused:false, bird:false, log:false, music:store.get('envisle-music')!=='off' }
+  night:0, fly:null, camDist:30, lastT:0, tab:'topics', query:'', sideOpen:true, logFilter:'all', year:null, histPlay:false, histAcc:0, logTab:'ov',
+  tg:{ names:false, cargo:true, flows:false, paused:false, bird:false, log:false, hist:false, music:store.get('envisle-music')!=='off' }
 };
 let THREE, OrbitControls, CSS2DRenderer, CSS2DObject, RoundedBoxGeometry, BGU, SimplexNoise;
 let renderer, labelR, scene, camera, controls, sky, skyU, waterMat, waterU, sun, hemi, fill, noise;
@@ -1402,7 +1549,7 @@ const gsph=(x,y,z,r,c='#fff3d6')=>P('glowsphere',x,y,z,r*2,r*2,r*2,c);
 function sign(text,x,y,z,w,h,bg){
   if(!CTX.signs || !text) return;
   const loc=new THREE.Matrix4().makeTranslation(x,y,z+.004);
-  CTX.signs.push({ text, w, h, bg, m:new THREE.Matrix4().multiplyMatrices(CTX.M,loc) });
+  CTX.signs.push({ text, w, h, bg, tag:CTX.tag, m:new THREE.Matrix4().multiplyMatrices(CTX.M,loc) });
 }
 function buildSigns(list){
   for(const s_ of list){
@@ -1420,6 +1567,7 @@ function buildSigns(list){
     m.matrixAutoUpdate=false;
     m.matrix.copy(s_.m).multiply(new THREE.Matrix4().makeScale(s_.w,s_.h,1));
     scene.add(m);
+    if(s_.tag){ if(!SIGN_BY_TAG.has(s_.tag)) SIGN_BY_TAG.set(s_.tag,[]); SIGN_BY_TAG.get(s_.tag).push(m); }
   }
 }
 function bike(x,z,yaw,c,y=.05){
@@ -2202,6 +2350,7 @@ function pad(x,z,r,top='#9cc27a',edge=COL.curb){
 function landmarkLabel(zh,en,glyph,x,y,z){ LANDMARKS.push({zh,en,glyph,x,y,z}); }
 function buildLandmarks(rng){
   /* 漁光島 — students camping */
+  CTX.tag='lm:漁光島';
   let y=pad(-.5,11.2,1.45,'#ead8ae','#d9c49a');
   grp(-.5,y,11.2,0,FACE,0,()=>{
     for(const [x,z,c] of [[-.7,-.3,COL.coral],[.05,-.65,COL.teal],[.75,-.25,COL.yellow]]){
@@ -2220,6 +2369,7 @@ function buildLandmarks(rng){
   landmarkLabel('漁光島','Yuguang Island','⛺',-.5,y+.1,11.2+1.45);
 
   /* 台南科學園區 — wafer fab */
+  CTX.tag='lm:台南科學園區';
   y=pad(8.2,10.6,1.5,'#cfd8cf');
   grp(8.2,y,10.6,0,FACE,0,()=>{
     box(0,0,-.35,3.1,.95,1.7,'#f1f2f2');
@@ -2239,6 +2389,7 @@ function buildLandmarks(rng){
   landmarkLabel('台南科學園區','Tainan Science Park','◇',8.2,y+.1,10.6+1.5);
 
   /* 環境部 — government ministry */
+  CTX.tag='lm:環境部';
   y=pad(-14.5,-5,1.7);
   grp(-14.5,y,-5,0,FACE,0,()=>{
     for(let k=0;k<3;k++) box(0,k*.05,.35+k*-.06,2.1-k*.06,.05,.5,COL.stone);
@@ -2257,6 +2408,7 @@ function buildLandmarks(rng){
   landmarkLabel('環境部','Ministry of Environment','部',-14.5,y+.1,-5+1.7);
 
   /* 環保局 — local environmental protection bureau */
+  CTX.tag='lm:環保局';
   y=pad(0,-15,1.6);
   grp(0,y,-15,0,FACE,0,()=>{
     box(0,0,-.2,1.6,1.15,.9,'#f4ebdd');
@@ -2272,6 +2424,7 @@ function buildLandmarks(rng){
   landmarkLabel('環保局','Environmental Protection Bureau','局',0,y+.1,-15+1.6);
 
   /* 成大圖書館 */
+  CTX.tag='lm:成大圖書館';
   y=pad(8,-13.5,1.8);
   grp(8,y,-13.5,0,FACE,0,()=>{
     box(0,0,-.3,2.2,.7,1.2,'#e9dfd1');
@@ -2292,6 +2445,7 @@ function buildLandmarks(rng){
   landmarkLabel('成大圖書館','NCKU Library','書',8,y+.1,-13.5+1.8);
 
   /* 壘球場 — students at softball practice */
+  CTX.tag='lm:壘球場';
   y=pad(-8.5,-12.5,2.1,'#8db86f');
   grp(-8.5,y,-12.5,0,FACE+Math.PI,0,()=>{
     P('box',.0,.006,.2,1.15,.012,1.15,'#c99a6a',0,Math.PI/4,0);
@@ -2317,6 +2471,7 @@ function buildLandmarks(rng){
   landmarkLabel('壘球場','Softball Field','⚾',-8.5,y+.1,-12.5+2.1);
 
   /* 工程顧問公司 — engineer and project manager talking outside */
+  CTX.tag='lm:工程顧問公司';
   y=pad(4,-18.5,1.6);
   grp(4,y,-18.5,0,FACE,0,()=>{
     box(0,0,-.35,1.7,1.1,.9,'#e9edf0');
@@ -2347,6 +2502,7 @@ function buildLandmarks(rng){
   const signAt=(x,y_,z,sc,...a)=>{ const g=new THREE.Matrix4().compose(new THREE.Vector3(x,y_,z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),FACE),new THREE.Vector3(sc,sc,sc)); const saved=CTX.M.clone(); CTX.M.copy(g); sign(...a); CTX.M.copy(saved); };
 
   /* 水資源中心 — wastewater treatment plant */
+  CTX.tag='lm:水資源中心';
   y=pad(-15,-14,1.9,'#b9c9a8');
   at(-15,y,-14,()=>{
     for(const [x,z] of [[-.85,-.45],[-.85,.45]]){ cyl(x,0,z,.42,.16,'#d6d0c4'); P('cyl',x,.165,z,.76,.01,.76,'#5f9aa8'); box(x,.17,z,.78,.03,.05,COL.metal); cyl(x,.16,z,.06,.06,COL.dark); }
@@ -2361,6 +2517,7 @@ function buildLandmarks(rng){
   landmarkLabel('水資源中心','Water Resource Recovery Centre','水',-15,y+.1,-14+1.9);
 
   /* 焚化廠 — incinerator */
+  CTX.tag='lm:焚化廠';
   y=pad(-4,-20,1.8,'#c5c9bf');
   at(-4,y,-20,()=>{
     box(-.1,0,-.2,1.6,.7,.9,'#e6e2da');
@@ -2377,6 +2534,7 @@ function buildLandmarks(rng){
   landmarkLabel('焚化廠','Incinerator','焚',-4,y+.1,-20+1.8);
 
   /* 畜牧廢水沼氣廠 — livestock wastewater to biogas, with cows and pigs */
+  CTX.tag='lm:沼氣廠';
   y=pad(4.5,11.6,1.6,'#a9c48a');
   at(4.5,y,11.6,()=>{
     for(const x of [-.55,-.05]){ cyl(x,0,-.45,.24,.32,'#6f8a62'); dome(x,.32,-.45,.24,'#7f9a6f',.7); cyl(x,.48,-.45,.03,.08,COL.metal); }
@@ -2398,6 +2556,7 @@ function buildLandmarks(rng){
   },1.15);
   signAt(4.5,y,11.6,1.15,'畜牧廢水沼氣廠',.55,.25,.204,.4,.06,COL.green);
   /* 育樂街 — busy street of shops and restaurants */
+  CTX.tag='lm:育樂街';
   y=pad(-10.5,-19.5,1.9,'#d9cfc0');
   at(-10.5,y,-19.5,()=>{ grp(0,0,0,0,Math.PI/2,0,()=>{
     box(0,.002,0,3.0,.012,.5,'#5b5752');
@@ -2433,6 +2592,7 @@ function buildLandmarks(rng){
   landmarkLabel('育樂街','Yule Street','街',-10.5,y+.1,-19.5+1.9);
 
   /* 那些年我們的系館 — modelled on the aerial photo: flat-roofed concrete block, beige rooftop room, front pergola strip, cars and trees */
+  CTX.tag='lm:那些年我們的系館';
   y=pad(11.6,8.2,1.55,'#9cbf7a');
   at(11.6,y,8.2,()=>{
     const wall='#d8d2c6', roof='#a9a49a';
@@ -2460,6 +2620,7 @@ function buildLandmarks(rng){
   landmarkLabel('那些年我們的系館','Our Old Department Building','憶',11.6,y+.1,8.2+1.55);
 
   /* 環研營 — evening camp: fire-dance show and a hot-pot dinner for visiting high-school students */
+  CTX.tag='lm:環研營';
   y=pad(14.6,-3.4,1.75,'#9cbf7a');
   at(14.6,y,-3.4,()=>{
     /* camp gate banner */
@@ -2498,6 +2659,7 @@ function buildLandmarks(rng){
   landmarkLabel('環研營','EnvE Camp','營',14.6,y+.1,-3.4+1.75);
 
   landmarkLabel('沼氣廠','Livestock Biogas Plant','沼',4.5,y+.1,11.6+1.6);
+  CTX.tag='sea';
   buildRailway();
   landmarkLabel('台南火車站','Tainan Station','站',RAIL.islet.x+2.2,WATER_Y+.36,RAIL.islet.z+RAIL.islet.w/2);
 }
@@ -2624,7 +2786,7 @@ function buildLandmarkLabels(){
     el.addEventListener('click',e=>{ e.stopPropagation(); goLandmark(k); });
     el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); goLandmark(k); } });
     L.el=el;
-    const obj=new CSS2DObject(el); obj.center.set(.5,0); obj.position.set(L.x,L.y,L.z); scene.add(obj);
+    const obj=new CSS2DObject(el); obj.center.set(.5,0); obj.position.set(L.x,L.y,L.z); scene.add(obj); L.obj=obj;
     LBL.push({obj, el, kind:'sea', shortable:true, state:'full', prio:30});
   }
 }
@@ -2955,6 +3117,11 @@ function updateWalkers(dt, animate){
   const scaleK=clamp(S.camDist/20,1,1.45);
   const showBadge=S.tg.cargo && S.camDist<16;
   for(const w of WALKERS){
+    if(w.eraHidden){
+      if(!w._zeroed){ if(!_zeroM) _zeroM=new THREE.Matrix4().makeScale(0,0,0); for(const p of w.parts) DYN.byKind[p.kind].setMatrixAt(p.idx,_zeroM); w.badge.visible=false; w.bubble.visible=false; w._zeroed=true; }
+      continue;
+    }
+    w._zeroed=false;
     const R_=w.route;
     if(animate){
       if(w.wait>0){
@@ -3082,6 +3249,7 @@ function buildSatellite(){
 const SAT_PERIOD=48, SAT_PASS=16;
 function updateSatellite(t){
   if(!SAT) return;
+  if(S.year!=null && S.year<DATA.history.since.satellite){ SAT.visible=false; SATLBL.visible=false; return; }
   let u;
   { const c=t%SAT_PERIOD; if(c>SAT_PASS){ if(SAT.visible){ SAT.visible=false; SATLBL.visible=false; } return; } u=c/SAT_PASS; }
   SAT.visible=true; SATLBL.visible=true;
@@ -3138,14 +3306,16 @@ function showPins(i,activeId){
   pinGroup=new THREE.Group(); const segs=[];
   ISLANDS[i].items.forEach((it,j)=>{
     const top=it.pos.clone(); top.y+=it.top+.02;
-    const pp=top.clone(); pp.y+=.4+(j%2)*.14;
+    const pp=top.clone(); pp.y+=.4+(j%3)*.16;
     segs.push(top,pp);
-    const el=document.createElement('div'); el.className='pin'+(it.id===activeId?' on':''); el.textContent=CIRC[j]||String(j+1);
+    const off=!itemInEra(it);
+    const el=document.createElement('div'); el.className='pin'+(it.id===activeId?' on':'')+(off?' era-off':'');
+    el.innerHTML=`<b>${CIRC[j]||String(j+1)}</b><span>${esc(nm(it))}${off?` <small>${itemSince(it)}</small>`:''}</span>`;
     el.title=nm(it); el.setAttribute('role','button'); el.setAttribute('aria-label',nm(it)); el.tabIndex=0;
     el.addEventListener('click',e=>{ e.stopPropagation(); selectItem(it.id); });
     el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); selectItem(it.id); } });
     const obj=new CSS2DObject(el); obj.center.set(.5,1); obj.position.copy(pp); pinGroup.add(obj);
-    LBL.push({obj, el, kind:'pin', shortable:false, state:'full', prio:it.id===activeId?96:80, tmp:true});
+    LBL.push({obj, el, kind:'pin', shortable:true, state:'full', prio:it.id===activeId?96:80-j, tmp:true});
   });
   pinLine=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(segs), new THREE.LineBasicMaterial({color:COL.coral, depthTest:false, transparent:true, opacity:.95}));
   pinLine.renderOrder=20; pinGroup.add(pinLine); scene.add(pinGroup);
@@ -3301,7 +3471,7 @@ function openCard(sel){
     const flows=FLOWS.filter(f=>f.a===sel.id||f.b===sel.id);
     h=`<div class="c-head">${islandGlyph(d)}<div><div class="eyebrow">${tr('主題','Theme')} ${esc(d.code)} · ${d.items.length} ${tr('個場景','scenes')}</div><h2 class="c-title">${esc(nm(d))}</h2></div></div>
       <p class="c-desc">${esc(tr(d.desc,d.descEn))}</p>
-      <div class="c-sec"><h4>${tr('場景','Scenes')}</h4><ol class="ilist">${d.items.map((it,j)=>`<li><button class="listbtn${isLit(it.id)?' lit':''}" type="button" data-act="item" data-id="${esc(it.id)}"><span class="c">${CIRC[j]}</span><span>${esc(nm(it))}</span><span class="ph">${esc(tr(PHASES[it.phase].zh,PHASES[it.phase].en))}</span></button></li>`).join('')}</ol></div>
+      <div class="c-sec"><h4>${tr('場景','Scenes')}</h4><ol class="ilist">${d.items.map((it,j)=>`<li><button class="listbtn${isLit(it.id)?' lit':''}" type="button" data-act="item" data-id="${esc(it.id)}"><span class="c">${CIRC[j]}</span><span>${esc(nm(it))}</span><span class="ph">${itemInEra(it)?esc(tr(PHASES[it.phase].zh,PHASES[it.phase].en)):esc(tr(itemSince(it)+' 年起',' from '+itemSince(it)))}</span></button></li>`).join('')}</ol></div>
       ${FACULTY.some(t=>t.isl===sel.id&&t.alum)?`<div class="c-sec"><h4>${tr('從這裡出發的曾任師長與職員','Former faculty & staff based here')}</h4><div class="chips">${FACULTY.filter(t=>t.isl===sel.id&&t.alum).map(t=>`<button class="chip" type="button" data-act="fac" data-id="${t.k}">${esc(t.zh)} <span style="color:var(--muted);font-weight:500">${esc(facTitle(t))}</span></button>`).join('')}</div></div>`:''}
       ${FACULTY.some(t=>t.isl===sel.id&&!t.staff&&!t.alum)?`<div class="c-sec"><h4>${tr('在這座島研究的老師','Faculty on this isle')}</h4><div class="chips">${FACULTY.filter(t=>t.isl===sel.id&&!t.staff&&!t.alum).map(t=>`<button class="chip" type="button" data-act="fac" data-id="${t.k}">${esc(facName(t))} <span style="color:var(--muted);font-weight:500">${esc(facTitle(t))}</span></button>`).join('')}</div></div>`:''}
       <div class="c-sec"><h4>${tr('協作','Collaborations')}</h4>${flows.length?`<div class="chips">${flows.map(flowChip).join('')}</div>`:`<p class="note">${tr('這座島目前沒有協作線。','No collaboration lines touch this island yet.')}</p>`}</div>`;
@@ -3377,6 +3547,7 @@ function openCard(sel){
       <div class="c-sec"><h4>${tr('所屬協作線','On the line')}</h4><div class="chips">${flowChip(f)}</div></div>
       <div class="c-sec"><h4>${tr('兩端','Ends')}</h4><div class="chips"><button class="chip" type="button" data-act="island" data-id="${f.a}">${esc(ISLANDS[f.a].code)} ${esc(nm(ISLANDS[f.a]))}</button><button class="chip" type="button" data-act="island" data-id="${f.b}">${esc(ISLANDS[f.b].code)} ${esc(nm(ISLANDS[f.b]))}</button></div></div>`;
   }
+  h+=eraNote(sel);
   h+=`<p class="note">${tr('教師與系辦人員取自環工系官網，曾任師長與職員取自使用者提供的系史名單；其餘場景、人物、事件與數字為虛構示範資料。','Faculty and office staff names, titles, research areas and duties come from the department website; all other scenes, people, events and numbers are fictional demo data.')}</p>`;
   body.innerHTML=h; body.scrollTop=0;
   const card=$('#card'); card.hidden=false;
@@ -3492,7 +3663,8 @@ function setToggle(key,val,silent=false){
   S.tg[key]=val;
   const b=document.querySelector(`[data-tg="${key}"]`); if(b) b.setAttribute('aria-pressed',String(val));
   if(key==='flows') setFlowVisibility(relatedFlows());
-  if(key==='log'){ $('#log').hidden=!val; }
+  if(key==='log'){ $('#log').hidden=!val; if(val) setLogTab(S.logTab); }
+  if(key==='hist'){ $('#hist').hidden=!val; document.body.classList.toggle('hist-open',val); if(val){ if(S.mobile) setSide(false); renderHist(); } else { S.histPlay=false; setYear(null); } }
   if(key==='paused'){ S.paused=val; }
   if(key==='music'){ store.set('envisle-music',val?'on':'off'); if(!silent){ val?Music.start():Music.stop(); } }
   if(key==='bird'){
@@ -3541,6 +3713,196 @@ function renderLog(){
   const list=LOG.filter(e=>S.logFilter==='all'||String(e.f)===S.logFilter);
   $('#logList').innerHTML = list.length ? list.slice(0,40).map(e=>`<li><time>${e.t}</time><span class="k ${e.kind}">${esc(e.label)}</span><span class="t">${esc(e.txt)}</span></li>`).join('')
     : `<li><span></span><span class="t" style="color:var(--muted)">${S.paused?tr('時間停止中，沒有新的移動。','Time is paused, so nobody is moving.'):tr('等小人走到站…','Waiting for someone to reach a stop…')}</span></li>`;
+}
+
+/* =====================================================================
+   15. 系史時間軸 — 拖到哪一年，島上就回到那一年
+   ===================================================================== */
+const HIST = DATA.history;
+const rocYear = s => { const m=/(\d+)年(?:(\d+)月)?/.exec(s||''); return m ? 1911+(+m[1])+((+m[2]||1)-1)/12 : null; };
+FACULTY.forEach(t=>{ if(t.alum){ t.y0=rocYear(t.from); t.y1=rocYear(t.to); } });
+const SIGN_BY_TAG = new Map(), HIDDEN_TAGS = new Set();
+let _zeroM=null;
+function kitTagVisible(tag, vis){
+  if(vis === !HIDDEN_TAGS.has(tag)) return;
+  if(vis) HIDDEN_TAGS.delete(tag); else HIDDEN_TAGS.add(tag);
+  if(!_zeroM) _zeroM=new THREE.Matrix4().makeScale(0,0,0);
+  const touched=new Set();
+  for(const kit of [KIT,SMALL]){
+    const L=kit && kit.tags.get(tag); if(!L) continue;
+    for(const e of L){ e.mesh.setMatrixAt(e.i, vis ? e.mesh.userData.parts[e.i].m : _zeroM); touched.add(e.mesh); }
+  }
+  touched.forEach(m=>{ m.instanceMatrix.needsUpdate=true; });
+  (SIGN_BY_TAG.get(tag)||[]).forEach(m=>{ m.visible=vis; });
+  S.dirty=true;
+}
+const histYear = () => S.year==null ? HIST.max : S.year;
+const rocLabel = y => y>=1912 ? tr(`民國 ${y-1911} 年`,`ROC ${y-1911}`) : tr(`明治 ${y-1867} 年`,`Meiji ${y-1867}`);
+function itemSince(it){ return HIST.since.items[it.id] || HIST.since.islands[ISLANDS[it.isl].id] || null; }
+function itemInEra(it){ const s=itemSince(it); return !s || histYear()>=s; }
+function islandSince(i){ return HIST.since.islands[ISLANDS[i].id] || null; }
+function lmSince(L){ return HIST.since.landmarks[L.zh] || null; }
+function eraOf(y){ let e=HIST.eras[0]; for(const x of HIST.eras) if(y>=x.y) e=x; return e; }
+function activeAlumni(y){ return FACULTY.filter(t=>t.alum && Math.floor(t.y0)<=y && Math.floor(t.y1)>=y); }
+function walkerInEra(w){
+  if(S.year==null) return true;
+  const Y=S.year, t=w.f.fac;
+  if(t) return t.alum ? (Math.floor(t.y0)<=Y && Math.floor(t.y1)>=Y) : false;
+  if(w.kind!=='human') return true;
+  const frac = Y<1956 ? .12 : Y<1976 ? .25+.25*(Y-1956)/20 : .5+.5*(Y-1976)/(HIST.max-1976);
+  return w.phase<frac;
+}
+function applyEra(){
+  const Y=histYear(), past=S.year!=null;
+  ITEMS.forEach(it=>kitTagVisible(it.id, itemInEra(it)));
+  LANDMARKS.forEach(L=>{
+    const s=lmSince(L), vis=!s||Y>=s;
+    kitTagVisible('lm:'+L.zh, vis);
+    if(L.obj) L.obj.visible=vis;
+    if(L.el){
+      const rn=HIST.rename[L.zh], span=L.el.querySelector('span');
+      if(span) span.textContent = rn && Y<rn.before ? tr(rn.zh,rn.en) : tr(L.zh,L.en);
+      const old=L.zh===HIST.oldHall.name && past && Y<HIST.oldHall.until;
+      L.el.classList.toggle('then', old);
+      if(old && span) span.textContent=tr(L.zh+' · 當時的系館',L.en+' · then');
+    }
+  });
+  ISL.forEach(o=>{ const s=islandSince(o.i); o.label.classList.toggle('era-off', !!s && Y<s); });
+  WALKERS.forEach(w=>{ w.eraHidden=!walkerInEra(w); });
+  const a = past ? clamp((HIST.max-Y)/55,.18,.85) : 0;
+  renderer.domElement.style.filter = a ? `sepia(${a.toFixed(2)}) saturate(${(1-a*.3).toFixed(2)}) contrast(${(1-a*.05).toFixed(2)})` : '';
+  document.body.classList.toggle('in-past', past);
+  if(pinGroup && S.sel){ const s=S.sel; if(s.type==='island') showPins(s.id,null); else if(s.type==='item') showPins(ITEM[s.id].isl,s.id); }
+  if(S.sel && (S.sel.type==='island'||S.sel.type==='item') && !$('#card').hidden) openCard(S.sel);
+  renderHist();
+  if(S.tg.log && S.logTab==='ov') renderOverview();
+  S.dirty=true;
+}
+function setYear(y){
+  S.year = (y==null || y>=HIST.max) ? null : Math.max(HIST.min, Math.round(y));
+  $('#histRange').value=histYear();
+  applyEra();
+}
+const KIND_COL = { dept:COL.coral, people:'#8a6a4a', city:COL.teal, gov:'#6a5ab5', campus:'#c9a227' };
+const pctOf = y => (y-HIST.min)/(HIST.max-HIST.min);
+function buildHistUI(){
+  const ticks=$('#histTicks'), axis=$('#histAxis');
+  const years=[...new Set(HIST.events.filter(e=>e.y>=HIST.min).map(e=>e.y))];
+  ticks.innerHTML=years.map(y=>{ const ev=HIST.events.filter(e=>e.y===y), k=ev[0].k;
+    return `<button class="hist-tick" type="button" data-y="${y}" style="--p:${pctOf(y).toFixed(4)};--c:${KIND_COL[k]||COL.coral}" title="${y} ${esc(ev.map(e=>tr(e.zh,e.en)).join('；'))}" aria-label="${y}"></button>`; }).join('');
+  axis.innerHTML=[[HIST.min,''],[1976,tr('創系','Founded')],[2002,tr('新系館','New hall')],[HIST.max,tr('現在','Now')]]
+    .map(([y,t])=>`<span style="--p:${pctOf(y).toFixed(4)}"><b>${y}</b>${t?' '+esc(t):''}</span>`).join('');
+  ticks.addEventListener('click',e=>{ const b=e.target.closest('.hist-tick'); if(b){ S.histPlay=false; setYear(+b.dataset.y); } });
+  $('#histRange').addEventListener('input',e=>{ S.histPlay=false; setYear(+e.target.value); });
+  $('#histPlay').addEventListener('click',()=>{
+    if(S.histPlay){ S.histPlay=false; renderHist(); return; }
+    if(S.year==null) setYear(HIST.min);
+    S.histPlay=true; S.histAcc=0; renderHist();
+  });
+  $('#histNow').addEventListener('click',()=>{ S.histPlay=false; setYear(null); });
+  $('#histClose').addEventListener('click',()=>setToggle('hist',false));
+}
+function renderHist(){
+  if(!$('#hist') || $('#hist').hidden) return;
+  const Y=histYear(), past=S.year!=null;
+  $('#histYear').textContent=Y;
+  $('#histRoc').textContent=past ? rocLabel(Y) : tr('現在','Today');
+  $('#histEra').textContent=tr(eraOf(Y).zh,eraOf(Y).en);
+  const here=HIST.events.filter(e=>e.y===Y);
+  const prev=[...HIST.events].reverse().find(e=>e.y<Y);
+  const link=e=>{ const s=HIST.src[e.s]; return s&&s[1]?` <a href="${esc(s[1])}" target="_blank" rel="noopener" title="${esc(s[0])}">${tr('來源','source')}</a>`:''; };
+  $('#histEvent').innerHTML = here.length ? here.map(e=>`<span class="hist-dot" style="background:${KIND_COL[e.k]}"></span>${esc(tr(e.zh,e.en))}${link(e)}`).join('<br>')
+    : prev ? `<span class="hist-prev">${tr('上一件大事','Previously')} · ${prev.y}</span> ${esc(tr(prev.zh,prev.en))}${link(prev)}` : '';
+  const on=activeAlumni(Y);
+  const joined=FACULTY.filter(t=>t.alum && Math.floor(t.y0)===Y), left=FACULTY.filter(t=>t.alum && Math.floor(t.y1)===Y);
+  $('#histPeople').innerHTML = past
+    ? `${tr('這一年在系上的曾任師長與職員：','Former faculty & staff here this year: ')}<b>${on.length}</b>${tr(' 位','')}`
+      + (joined.length?` · ${tr('到校：','joined: ')}${joined.map(t=>esc(t.zh)).join(tr('、',', '))}`:'')
+      + (left.length?` · ${tr('離開：','left: ')}${left.map(t=>esc(t.zh)).join(tr('、',', '))}`:'')
+    : tr(`島上是現在的樣子：${N_FAC} 位現任師長、${N_STAFF} 位系辦同仁和 ${on.length} 位仍在系上的曾任師長。`,`Today: ${N_FAC} faculty, ${N_STAFF} office staff and ${on.length} long-serving members.`);
+  $('#histPlay').innerHTML = S.histPlay ? `<span aria-hidden="true">❚❚</span> ${tr('暫停','Pause')}` : `<span aria-hidden="true">▶</span> ${tr('播放系史','Play')}`;
+  $('#histNow').disabled=!past;
+  document.querySelectorAll('.hist-tick').forEach(b=>b.classList.toggle('on', +b.dataset.y===Y));
+}
+function stepHist(dt){
+  if(!S.histPlay) return;
+  S.histAcc=(S.histAcc||0)+dt;
+  if(S.histAcc<.42) return;
+  S.histAcc=0;
+  const y=histYear()+1;
+  if(y>=HIST.max){ S.histPlay=false; setYear(null); return; }
+  setYear(y);
+}
+function eraNote(sel){
+  if(S.year==null) return '';
+  const it = sel.type==='item' ? ITEM[sel.id] : null;
+  const s = it ? itemSince(it) : sel.type==='island' ? islandSince(sel.id) : null;
+  if(!s || S.year>=s) return '';
+  return `<p class="note era-note">${tr(`時間軸停在 ${S.year} 年；這裡要到 ${s} 年才出現，所以島上暫時是空地。`,`The timeline is at ${S.year}; this appears in ${s}, so the spot is empty for now.`)}</p>`;
+}
+
+/* =====================================================================
+   16. 系所概況 — 日誌面板的第一個分頁
+   ===================================================================== */
+function bars(rows,max,onclick){
+  return `<div class="ov-bars">${rows.map(r=>`<${onclick?'button type="button"':'div'} class="ov-bar"${r.act?` data-act="${r.act}" data-id="${r.id}"`:''}><span class="ov-lab">${r.dot?`<i style="background:${r.c}"></i>`:''}${esc(r.label)}</span><span class="ov-track"><span style="width:${(r.v/max*100).toFixed(1)}%;background:${r.c||COL.coral}"></span></span><b>${r.v}</b></${onclick?'button':'div'}>`).join('')}</div>`;
+}
+function staffLine(){
+  const W=268, H=96, pl=22, pr=8, pt=12, pb=20;
+  const ys=[]; for(let y=HIST.min;y<=HIST.max;y++) ys.push([y,activeAlumni(y).length]);
+  const max=Math.max(...ys.map(d=>d[1]));
+  const X=y=>pl+(y-HIST.min)/(HIST.max-HIST.min)*(W-pl-pr), Yp=v=>pt+(1-v/max)*(H-pt-pb);
+  const line=ys.map(([y,v],i)=>`${i?'L':'M'}${X(y).toFixed(1)},${Yp(v).toFixed(1)}`).join(' ');
+  const area=`${line} L${X(HIST.max).toFixed(1)},${Yp(0)} L${X(HIST.min).toFixed(1)},${Yp(0)} Z`;
+  const peak=ys.reduce((a,b)=>b[1]>a[1]?b:a);
+  const cur=S.year!=null?S.year:null;
+  const grid=[0,Math.round(max/2),max].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Yp(v)}" y2="${Yp(v)}" stroke="var(--line)"/><text x="${pl-4}" y="${Yp(v)+3}" text-anchor="end">${v}</text>`).join('');
+  const ticks=[1949,1976,2002,2026].map(y=>`<text x="${X(y)}" y="${H-5}" text-anchor="${y===HIST.min?'start':y===HIST.max?'end':'middle'}">${y}</text>`).join('');
+  return `<svg class="ov-line" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr('歷年在系上的曾任師長與職員人數','Former members on staff by year')}">
+    ${grid}${ticks}
+    <path d="${area}" fill="${COL.coral}" fill-opacity=".14"/>
+    <path d="${line}" fill="none" stroke="${COL.coral}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="${X(peak[0])}" cy="${Yp(peak[1])}" r="3.5" fill="${COL.coral}" stroke="#fff" stroke-width="1.5"/>
+    <text x="${X(peak[0])}" y="${Yp(peak[1])-6}" text-anchor="middle" class="ov-peak">${peak[0]} · ${peak[1]}</text>
+    ${cur!=null?`<line x1="${X(cur)}" x2="${X(cur)}" y1="${pt-4}" y2="${Yp(0)}" stroke="var(--ink)" stroke-dasharray="3 3"/>`:''}
+    <rect x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent" class="ov-hit"/>
+  </svg>`;
+}
+function renderOverview(){
+  const box=$('#logOverview'); if(!box) return;
+  const fac=FACULTY.filter(t=>!t.staff&&!t.alum);
+  const kpi=[[ISLANDS.length,'座主題島','theme isles'],[ITEMS.length,'個場景','scenes'],[FLOWS.length,'條協作線','collab lines'],[LANDMARKS.length,'座外圍小島','outer isles'],
+             [N_FAC,'位現任師長','faculty'],[N_STAFF,'位系辦同仁','office staff'],[N_ALUM,'位曾任師長與職員','former members'],[WALKERS.length,'個角色在路上','characters']];
+  const milestones=[[1956,'衛工試驗室','first lab'],[1976,'創系','founded'],[1980,'碩士班','MSc'],[1986,'博士班','PhD']];
+  const progs=Object.entries(DATA.meta.programs).map(([k,g])=>({label:tr(g.zh,g.en),v:fac.filter(t=>(t.programs||[]).includes(k)).length,c:g.c,dot:true}));
+  const titles=['講座教授','特聘教授','教授','副教授'].map(tt=>({label:tr(tt,{講座教授:'Chair professor',特聘教授:'Distinguished professor',教授:'Professor',副教授:'Associate professor'}[tt]),v:fac.filter(t=>t.title.replace('兼系主任','')===tt).length,c:'#8a6a4a'}));
+  const ev=Object.keys(EVID).map(k=>({label:tr(EVID[k].zh,EVID[k].en),v:FLOWS.filter(f=>f.ev===k).length,c:[COL.coral,'#e59a7a','#f1c3ad'][EVID[k].style]}));
+  box.innerHTML=`
+    <div class="ov-kpi">${kpi.map(([n,zh,en])=>`<div><b>${n}</b><span>${tr(zh,en)}</span></div>`).join('')}</div>
+    <h4>${tr('系史里程碑','Milestones')}</h4>
+    <div class="ov-mile">${milestones.map(([y,zh,en])=>`<button type="button" data-year="${y}"><b>${y}</b><span>${tr(zh,en)}</span></button>`).join('')}</div>
+    <h4>${tr('歷年在系上的曾任師長與職員','Former members on staff, by year')}</h4>
+    ${staffLine()}
+    <p class="ov-cap">${tr('依系史名單的到校與離職年份計算；點圖可跳到那一年。現任師長的到職年尚未收錄，不在曲線裡。','From the roll’s join and leave years; tap to jump to that year. Current faculty start years are not recorded yet.')}</p>
+    <h4>${tr('五大學程的現任師長','Faculty by programme')}</h4>
+    ${bars(progs,Math.max(...progs.map(r=>r.v)))}
+    <p class="ov-cap">${tr('一位老師可同時屬於多個學程。','A teacher can belong to more than one programme.')}</p>
+    <h4>${tr('職稱','Titles')}</h4>
+    ${bars(titles,Math.max(...titles.map(r=>r.v)))}
+    <h4>${tr('協作線依據','Collaboration evidence')}</h4>
+    ${bars(ev,Math.max(...ev.map(r=>r.v)))}
+    <h4>${tr('各島場景數','Scenes per isle')}</h4>
+    <div class="ov-isles">${ISLANDS.map((d,i)=>`<button type="button" data-act="island" data-id="${i}"><span class="tglyph" style="background:${esc(d.tint)}">${esc(d.glyph)}</span><span>${esc(nm(d))}</span><b>${d.items.length}</b></button>`).join('')}</div>`;
+  box.querySelectorAll('.ov-mile button').forEach(b=>b.addEventListener('click',()=>{ if(!S.tg.hist) setToggle('hist',true); S.histPlay=false; setYear(+b.dataset.year); }));
+  const hit=box.querySelector('.ov-hit');
+  if(hit) hit.addEventListener('click',e=>{ const r=hit.getBoundingClientRect(); const y=HIST.min+Math.round((e.clientX-r.left)/r.width*(HIST.max-HIST.min)); if(!S.tg.hist) setToggle('hist',true); S.histPlay=false; setYear(y); });
+}
+function setLogTab(t){
+  S.logTab=t;
+  $('#logTabOv').setAttribute('aria-selected',String(t==='ov')); $('#logTabLog').setAttribute('aria-selected',String(t==='log'));
+  $('#logOverview').hidden=t!=='ov'; $('#logList').hidden=t!=='log'; $('#logFilter').hidden=t!=='log';
+  $('#log').classList.toggle('ov-mode',t==='ov');
+  if(t==='ov') renderOverview(); else renderLog();
 }
 
 /* =====================================================================
@@ -3605,7 +3967,7 @@ function bindUI(){
   const tabs=[['#tabTopics','topics'],['#tabFlows','flows'],['#tabPeople','people'],['#tabIsles','isles']];
   tabs.forEach(([sel,key])=>$(sel).addEventListener('click',()=>{ S.tab=key; tabs.forEach(([s2,k2])=>$(s2).setAttribute('aria-selected',String(k2===key))); renderSide(); }));
   document.querySelectorAll('#timeBtns .hbtn').forEach(b=>b.addEventListener('click',()=>setClock(+b.dataset.min)));
-  document.querySelectorAll('#toggles .hbtn').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.tg; if(k==='music' && S.tg.music && (!Music.on || !envisleAudioState().startsWith('running'))){ Music.start(); Music.resume(); return; } setToggle(k,!S.tg[k]); if(k==='log') renderLog(); }));
+  document.querySelectorAll('#toggles .hbtn').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.tg; if(k==='music' && S.tg.music && (!Music.on || !envisleAudioState().startsWith('running'))){ Music.start(); Music.resume(); return; } setToggle(k,!S.tg[k]); }));
   $('[data-tg="music"]').setAttribute('aria-pressed',String(S.tg.music));
   // 瀏覽器只允許在使用者操作時發聲；觸控的 pointerdown 不算，所以 pointerup／touchend／click 也都試著喚醒
   const gesture=e=>{ if(e.target.closest && e.target.closest('[data-tg="music"]')) return; if(!S.tg.music) return; if(!Music.on) Music.start(); else Music.resume(); };
@@ -3614,6 +3976,9 @@ function bindUI(){
   const lf=$('#logFilter');
   lf.innerHTML=`<option value="all">${tr('全部協作線','All collaboration lines')}</option>`+(FACULTY.length?`<option value="fac">${tr('系所成員（教師與系辦）','Faculty & office staff')}</option>`:'')+FLOWS.map(f=>`<option value="${f.k}">${esc(f.id)} ${esc(nm(f))}</option>`).join('');
   lf.addEventListener('change',()=>{ S.logFilter=lf.value; renderLog(); });
+  $('#logTabOv').addEventListener('click',()=>setLogTab('ov'));
+  $('#logTabLog').addEventListener('click',()=>setLogTab('log'));
+  buildHistUI();
 
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'){
@@ -3751,6 +4116,7 @@ function loop(now){
   requestAnimationFrame(loop);
   const dt=Math.min(Math.max(0,(now-S.lastT)/1000),.08); S.lastT=now;
   const animate=!S.paused;   // 減少動態設定只取消鏡頭飛行；島上人物照常走動
+  stepHist(dt);
   Music.mood(S.clock);
   if(animate){
     S.simT+=dt;
