@@ -510,12 +510,12 @@ const DATA = {
     { id:'R13', zh:'張乃斌', title:'教授', titleEn:'Professor', from:'81年8月', to:'90年8月', note:'' },
     { id:'R14', zh:'黃汝賢', title:'教授', titleEn:'Professor', from:'69年8月', to:'93年2月', note:'93年2月續聘兼任教授，94年7月離職' },
     { id:'R15', zh:'王鴻博', title:'教授', titleEn:'Professor', from:'81年8月', to:'112年8月', note:'' },
-    { id:'R16', zh:'朱信', noCane:true, title:'教授', titleEn:'Professor', from:'80年8月', to:'115年1月', note:'115年2月續聘兼任教授' },
-    { id:'R17', zh:'福島康裕', title:'副教授', titleEn:'Associate Professor', from:'93年8月', to:'103年8月', note:'' },
+    { id:'R16', zh:'朱信', hair:'#9a968f', noCane:true, title:'教授', titleEn:'Professor', from:'80年8月', to:'115年1月', note:'115年2月續聘兼任教授' },
+    { id:'R17', zh:'福島康裕', hair:'#151314', title:'副教授', titleEn:'Associate Professor', from:'93年8月', to:'103年8月', note:'' },
     { id:'R18', zh:'黃奇', title:'講師', titleEn:'Lecturer', from:'67年8月', to:'70年8月', note:'' },
     { id:'R19', zh:'袁撰英', title:'副教授', titleEn:'Associate Professor', from:'68年8月', to:'69年8月', note:'' },
     { id:'R20', zh:'李開天', title:'副教授', titleEn:'Associate Professor', from:'69年8月', to:'79年8月', note:'71年8月至74年8月出國進修' },
-    { id:'R21', zh:'林心恬', g:'f', hair:'#1d1d24', noCane:true, title:'副教授', titleEn:'Associate Professor', from:'109年2月', to:'113年8月', note:'113年8月離職至台大機械系任教' },
+    { id:'R21', zh:'林心恬', g:'f', hair:'#151314', noCane:true, title:'副教授', titleEn:'Associate Professor', from:'109年2月', to:'113年8月', note:'113年8月離職至台大機械系任教' },
     { id:'R22', zh:'王文通', title:'先生', titleEn:'Mr.', from:'40年8月', to:'76年2月', note:'', formerStaff:true },
     { id:'R23', zh:'吳昭泫', title:'組員', titleEn:'Staff', from:'62年4月', to:'87年8月', note:'', formerStaff:true },
     { id:'R24', zh:'許英泰', title:'技士', titleEn:'Technician', from:'70年12月', to:'80年8月', note:'', formerStaff:true },
@@ -765,12 +765,12 @@ const DATA = {
       ]}
   ],
   flows:[
-    { id:'F1', from:'T', to:'W', cargo:'vial', role:'researcher', ev:'official', n:8, zh:'原水樣本比對', en:'Raw-water cross-check', d:'淨水場每週把原水樣本送到上游觀測站比對水質。', de:'Weekly raw-water samples go upstream for comparison.' },
+    { id:'F1', from:'T', to:'W', cargo:'vial', role:'researcher', ev:'official', n:6, zh:'原水樣本比對', en:'Raw-water cross-check', d:'淨水場每週把原水樣本送到上游觀測站比對水質。', de:'Weekly raw-water samples go upstream for comparison.' },
     { id:'F2', from:'L', to:'A', cargo:'lunchbox', role:'undergrad', ev:'thematic', n:5, zh:'午餐送進實驗室', en:'Lunch run to the lab', d:'中午學弟妹把便當送到空污實驗室，順便看儀器。', de:'Juniors bring lunch to the air lab and peek at the gear.' },
     { id:'F3', from:'D', to:'C', cargo:'recycle', role:'janitor', ev:'official', n:9, zh:'回收材料轉運', en:'Recovered materials', d:'堆肥與拆解出的材料轉交循環經濟研究室再利用。', de:'Compost and salvaged parts handed over for reuse.' },
     { id:'F4', from:'G', to:'N', cargo:'vial', role:'grad', ev:'thematic', n:3, zh:'地下水樣本篩檢', en:'Groundwater screening', d:'研究生帶著地下水樣本到質譜室篩檢新興污染物。', de:'Grad students bring groundwater samples to the mass-spec room.' },
     { id:'F5', from:'S', to:'I', cargo:'laptop', role:'grad', ev:'thematic', n:4, zh:'模型結果送審', en:'Model results to review', d:'研究生抱著筆電把模擬結果送到環評審查會。', de:'Grad students carry simulation results to the review.' },
-    { id:'F6', from:'B', to:'T', cargo:'medkit', role:'researcher', ev:'official', n:8, zh:'菌種支援', en:'Microbe support', d:'環境生物組提供馴養好的菌種，啟動模型淨水場的生物處理。', de:'Acclimated cultures kick-start the model plant’s bio-treatment.' },
+    { id:'F6', from:'B', to:'T', cargo:'medkit', role:'researcher', ev:'official', n:7, zh:'菌種支援', en:'Microbe support', d:'環境生物組提供馴養好的菌種，啟動模型淨水場的生物處理。', de:'Acclimated cultures kick-start the model plant’s bio-treatment.' },
     { id:'F7', from:'E', to:'C', cargo:'seed', role:'squirrel', ev:'thematic', n:6, zh:'松鼠播種隊', en:'Squirrel seed run', d:'校園松鼠把能源島的生質作物種子搬到循環經濟島邊坡，意外成了最勤勞的綠化志工。', de:'Campus squirrels haul energy-crop seeds to the circular-economy slope.' },
     { id:'F8', from:'L', to:'B', cargo:'book', role:'professor', ev:'pending', n:4, zh:'教授捐書', en:'Professor’s book donation', d:'教授把多年藏書捐給環境微生物實驗室，正在整理。', de:'A professor’s library is being donated to the microbiology lab.' },
     { id:'F9', from:'I', to:'W', cargo:'map', role:'admin', ev:'pending', n:6, zh:'流域現勘地圖', en:'Field survey maps', d:'系辦行政人員協調流域現勘路線與公文，尚待確認。', de:'Admin staff coordinate survey routes and paperwork, still pending.' },
@@ -794,7 +794,9 @@ const DATA = {
     { id:'F27', from:'D', to:'P', cargo:'recycle', role:'janitor', ev:'official', n:3, zh:'堆肥下田', en:'Compost to the field', d:'堆肥反應槽的成品運到地瓜田當肥料。', de:'Finished compost goes to the sweet potato field.' },
     { id:'F30', from:'L', to:'S', cargo:'homework', role:'undergrad', ev:'thematic', n:3, zh:'同學一起寫作業', en:'Homework together', d:'下課後同學抱著作業本從 K 書中心走到電腦教室，一起對答案、跑程式。', de:'After class students carry their problem sets from the study hall to the computer lab to work through them together.' },
     { id:'F28', from:'Y', to:'Q', cargo:'laptop', role:'grad', ev:'thematic', n:2, zh:'碳盤查資料', en:'Carbon inventory data', d:'永續環境實驗所的盤查數據，帶到生命週期評估島建模。', de:'Inventory data from the institute goes to the LCA isle for modelling.' },
-    { id:'F29', from:'Q', to:'C', cargo:'blueprint', role:'grad', ev:'thematic', n:2, zh:'產品足跡比較', en:'Footprint comparison', d:'把產品的生命週期結果交給循環經濟島，比較回收與再製的方案。', de:'LCA results go to the circular-economy isle to compare recycling options.' }
+    { id:'F29', from:'Q', to:'C', cargo:'blueprint', role:'grad', ev:'thematic', n:2, zh:'產品足跡比較', en:'Footprint comparison', d:'把產品的生命週期結果交給循環經濟島，比較回收與再製的方案。', de:'LCA results go to the circular-economy isle to compare recycling options.' },
+    { id:'F31', from:'M', to:'K', cargo:'instrument', role:'vendor', ev:'thematic', n:2, zh:'設備廠商送儀器', en:'Vendor delivers instruments', d:'設備廠商把新的分析儀器從停車場推進化學實驗室，順便幫忙安裝和教學。', de:'Equipment vendors wheel new analytical instruments from the car park into the chemistry lab, then help set them up.' },
+    { id:'F32', from:'M', to:'L', cargo:'textbook', role:'bookseller', ev:'thematic', n:1, zh:'書商送教科書', en:'Textbook delivery', d:'開學前，教科書書商抱著新學期的原文書送到系館，讓同學登記訂購。', de:'Before term starts, the textbook seller brings the new semester’s textbooks to the department for students to order.' }
   ],
   /* 系史時間軸：年份與來源（2026-12 查證）。since = 哪一年起出現在島上；沒有年份資料的島嶼與人物一律保留 */
   history:{
@@ -896,7 +898,7 @@ const CARGO = {
   seed:{zh:'種子',en:'seeds'}, fish:{zh:'小魚',en:'a little fish'},
   document:{zh:'公文',en:'documents'}, slides:{zh:'講義',en:'lecture notes'}, toolbox:{zh:'工具箱',en:'a toolbox'},
   blueprint:{zh:'設計圖',en:'drawings'}, poster:{zh:'報告海報',en:'a poster'}, exam:{zh:'考卷',en:'exam papers'},
-  flyer:{zh:'招生傳單',en:'flyers'}, agenda:{zh:'會議議程',en:'the agenda'}, sweetpotato:{zh:'地瓜',en:'sweet potatoes'}, homework:{zh:'作業本',en:'homework'}
+  flyer:{zh:'招生傳單',en:'flyers'}, agenda:{zh:'會議議程',en:'the agenda'}, sweetpotato:{zh:'地瓜',en:'sweet potatoes'}, homework:{zh:'作業本',en:'homework'}, instrument:{zh:'儀器箱',en:'an instrument case'}, textbook:{zh:'教科書',en:'textbooks'}
 };
 const ROLES = {
   undergrad:{zh:'大學生',en:'Undergraduate',kind:'human',shirts:['#58a6a6','#fcea8b','#f2b5c6','#db6a41','#9cc27a']},
@@ -905,6 +907,8 @@ const ROLES = {
   researcher:{zh:'研究員',en:'Researcher',kind:'human',shirt:'#fbfaf6'},
   janitor:{zh:'清潔人員',en:'Cleaning staff',kind:'human',shirt:'#8aa59a'},
   admin:{zh:'行政人員',en:'Admin staff',kind:'human',shirt:'#fbfaf6'},
+  vendor:{zh:'設備廠商',en:'Equipment vendor',kind:'human',shirt:'#2f4f6f'},
+  bookseller:{zh:'教科書書商',en:'Textbook seller',kind:'human',shirt:'#c9a46a'},
   squirrel:{zh:'松鼠',en:'Squirrel',kind:'squirrel'},
   heron:{zh:'黑冠麻鷺',en:'Malayan night heron',kind:'heron'},
   faculty:{zh:'教師',en:'Faculty',kind:'human'}
@@ -3180,6 +3184,8 @@ function buildWalkers(){
             add('rbox',f.fac.chair?COL.yellow:COL.coral,null,Lm(.078,.12,.02,.02,.07,.055));
             if(f.fac.chair){ add('box',COL.coral,null,Lm(0,.155,.0,.104,.018,.084,0,0,.5)); add('box',COL.yellow,null,Lm(-.026,.19,.047,.03,.03,.006)); }
             break;
+          case 'vendor': add('rbox','#b9c0c8',null,Lm(.098,.075,.02,.05,.09,.13)); add('box',COL.ink,null,Lm(.098,.125,.02,.012,.014,.06)); add('box',COL.yellow,null,Lm(.124,.08,.02,.004,.03,.05)); add('box','#ffffff',null,Lm(-.024,.19,.047,.03,.036,.006)); add('box',COL.coral,null,Lm(-.024,.205,.048,.03,.008,.006)); add('box','#ffffff',null,Lm(0,.21,.04,.04,.03,.01)); break;
+          case 'bookseller': add('rbox','#7a4a2e',null,Lm(0,.135,.05,.09,.11,.012)); for(let k=0;k<4;k++) add('rbox',[COL.coral,COL.teal,COL.yellow,COL.blue][k],null,Lm(0,.15+k*.024,.085,.1-k*.006,.022,.075)); break;
           case 'admin': add('box',COL.blue,null,Lm(0,.165,0,.112,.085,.09)); add('box','#ffffff',null,Lm(.022,.18,.047,.025,.032,.006)); add('rbox',COL.yellow,null,Lm(-.078,.15,.02,.015,.085,.065)); break;
         }
       }
@@ -4290,5 +4296,7 @@ try{
   await main();
 }catch(err){ fail(err); }
 </script>
+
+
 </body>
 </html>
